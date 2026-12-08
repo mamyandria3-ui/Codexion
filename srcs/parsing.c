@@ -10,6 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "codexion.h"
+
 static int	ft_is_digit(char c)
 {
 	if (c >= '0' && c <= '9')
@@ -44,4 +46,15 @@ int	ft_atoi_strict(const char *str, int *out)
 	}
 	*out = res;
 	return (0);
+}
+
+int	parse_scheduler(const char *str)
+{
+	if (!str)
+		return (-1);
+	if (strcmp(str, "fifo") == 0)
+		return (SCHED_FIFO);
+	if (strcmp(str, "edf") == 0)
+		return (SCHED_EDF);
+	return (-1);
 }
