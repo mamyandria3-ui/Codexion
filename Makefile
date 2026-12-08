@@ -1,7 +1,7 @@
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -pthread
+CFLAGS = -Wall -Wextra -Werror -pthread -I./includes
 NAME = codexion
-SOURCES = srcs/main.c
+SOURCES = srcs/main.c srcs/parsing.c
 OBJS = $(SOURCES:.c=.o)
 
 .PHONY: all clean fclean re
@@ -11,11 +11,11 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.c
+%.o: %.c includes/codexion.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJS)
 
 fclean: clean
 	rm -f $(NAME)
