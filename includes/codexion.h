@@ -98,5 +98,7 @@ int			take_two_dongles(t_shared *s, t_coder *c);
 int			init_shared(t_shared *s);
 void		cleanup_shared(t_shared *s);
 long		get_time_ms(void);
+long		coder_deadline(t_shared *s, t_coder *c);
+int			req_priority(t_shared *s, t_request *a, t_request *b);
 
 #endif

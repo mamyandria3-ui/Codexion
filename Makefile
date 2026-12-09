@@ -1,7 +1,7 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -pthread -I./includes
 NAME = codexion
-SOURCES = srcs/main.c srcs/parsing.c srcs/utils.c srcs/heap.c srcs/dongle.c srcs/init.c srcs/cleanup.c srcs/time_utils.c
+SOURCES = srcs/main.c srcs/parsing.c srcs/utils.c srcs/heap.c srcs/dongle.c srcs/init.c srcs/cleanup.c srcs/time_utils.c srcs/scheduler.c
 
 OBJS = $(SOURCES:.c=.o)
 
