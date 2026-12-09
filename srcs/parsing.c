@@ -12,49 +12,73 @@
 
 #include "codexion.h"
 
-static int	ft_is_digit(char c)
+static void	print_usage(void)
 {
-	if (c >= '0' && c <= '9')
-		return (1);
-	else
-		return (0);
+	fprintf(stderr,
+		"Usage ./codexion <n coder> <burnout> <compile> <debug> "
+		"<refactor> <compiles_required> <cooldown> <fifo|edf>\n");
 }
 
-int	ft_atoi_strict(const char *str, int *out)
+static int	fill_shared(char **av, t_shared *s)
 {
+	int	*fields[7];
 	int	i;
-	int	res;
 
+	fields[0] = &s->n;
+	fields[1] = &s->time_to_burnout;
+	fields[2] = &s->time_to_compile;
+	fields[3] = &s->time_to_debug;
+	fields[4] = &s->time_to_refactor;
+	fields[5] = &s->compiles_required;
+	fields[6] = &s->dongle_cooldown;
 	i = 0;
-	res = 0;
-	if (!out)
-		return (-1);
-	if (!str)
-		return (-1);
-	if (str[i] == '\0')
-		return (-1);
-	if (str[i] == '-' || str[i] == '+')
-		return (-1);
-	while (str[i] != '\0')
+	while (i < 7)
 	{
-		if (ft_is_digit(str[i]) == 0)
+		if (ft_atoi_strict(av[i + 1], fields[i]) != 0)
 			return (-1);
-		if (res > (2147483647 - (str[i] - '0')) / 10)
-			return (-1);
-		res = res * 10 + (str[i] - '0');
 		i++;
 	}
-	*out = res;
 	return (0);
 }
 
-int	parse_scheduler(const char *str)
+static int	validate_args(t_shared *s)
 {
-	if (!str)
+	if (s->n <= 0)
 		return (-1);
-	if (strcmp(str, "fifo") == 0)
-		return (SCHED_FIFO);
-	if (strcmp(str, "edf") == 0)
-		return (SCHED_EDF);
-	return (-1);
+	if (s->time_to_burnout <= 0)
+		return (-1);
+	if (s->time_to_compile <= 0)
+		return (-1);
+	if (s->time_to_debug <= 0)
+		return (-1);
+	if (s->time_to_refactor <= 0)
+		return (-1);
+	if (s->compiles_required <= 0)
+		return (-1);
+	if (s->dongle_cooldown < 0)
+		return (-1);
+	if (s->scheduler == -1)
+		return (-1);
+	return (0);
+}
+
+int	parse_args(int ac, char **av, t_shared *s)
+{
+	if (ac != 9)
+	{
+		print_usage();
+		return (-1);
+	}
+	if (fill_shared(av, s) != 0)
+	{
+		print_usage();
+		return (-1);
+	}
+	s->scheduler = parse_scheduler(av[8]);
+	if (validate_args(s) != 0)
+	{
+		print_usage();
+		return (-1);
+	}
+	return (0);
 }

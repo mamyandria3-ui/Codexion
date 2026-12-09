@@ -1,0 +1,59 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 09:59:31 by christophe26      #+#    #+#             */
+/*   Updated: 2026/12/09 10:17:03 by christophe26     ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+#include "codexion.h"
+
+static int	ft_is_digit(char c)
+{
+	if (c >= '0' && c <= '9')
+		return (1);
+	else
+		return (0);
+}
+
+int	ft_atoi_strict(const char *str, int *out)
+{
+	int	i;
+	int	res;
+
+	i = 0;
+	res = 0;
+	if (!out)
+		return (-1);
+	if (!str)
+		return (-1);
+	if (str[i] == '\0')
+		return (-1);
+	if (str[i] == '-' || str[i] == '+')
+		return (-1);
+	while (str[i] != '\0')
+	{
+		if (ft_is_digit(str[i]) == 0)
+			return (-1);
+		if (res > (2147483647 - (str[i] - '0')) / 10)
+			return (-1);
+		res = res * 10 + (str[i] - '0');
+		i++;
+	}
+	*out = res;
+	return (0);
+}
+
+int	parse_scheduler(const char *str)
+{
+	if (!str)
+		return (-1);
+	if (strcmp(str, "fifo") == 0)
+		return (SCHED_FIFO);
+	if (strcmp(str, "edf") == 0)
+		return (SCHED_EDF);
+	return (-1);
+}

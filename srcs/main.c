@@ -14,48 +14,17 @@
 
 int	main(int argc, char **argv)
 {
-	int	v;
+	t_shared	s;
 
-	v = 0;
-	printf("%s", "Test atoi\n");
-	if (ft_atoi_strict("42", &v) == 0 && v == 42)
-		printf("%s", "OK 42\n");
-	if (ft_atoi_strict("-1", &v) == -1)
-		printf("%s", "OK -1 rejeter\n");
-	if (ft_atoi_strict("1a", &v) == -1)
-		printf("%s", "OK 1a rejeter\n");
-	if (ft_atoi_strict(NULL, &v) == -1)
-		printf("%s", "OK NULL rejeter\n");
-	if (ft_atoi_strict("", &v) == -1)
-		printf("%s", "OK vide rejeter\n");
-	if (ft_atoi_strict("+1", &v) == -1)
-		printf("%s", "OK +1 rejeter\n");
-	printf("%s", "Test scheduler\n");
-	if (parse_scheduler("fifo") == SCHED_FIFO)
-		printf("%s", "OK fifo\n");
-	if (parse_scheduler("edf") == SCHED_EDF)
-		printf("%s", "OK edf\n");
-	if (parse_scheduler("NULL") == -1)
-		printf("%s", "OK null rejeter\n");
-	if (parse_scheduler("") == -1)
-		printf("%s", "OK vide rejeter\n");
-	if (parse_scheduler("fif") == -1)
-		printf("%s", "OK fif rejeter\n");
-	if (parse_scheduler("fifo ") == -1)
-		printf("%s", "OK fifo_ rejeter\n");
-	if (parse_scheduler("edf2") == -1)
-		printf("%s", "OK edf1 rejeter\n");
-	if (parse_scheduler("FIFO") == -1)
-		printf("%s", "OK FIFO rejeter\n");
-
-
-	(void)argv;
-	if (argc == 9)
-		printf("%s\n", "On peut continuer");
-	else
-	{
-		printf("%s\n", "Pas le bon nombre d'arguments");
-		return (1);
-	}
+	if (parse_args(argc, argv, &s) != 0)
+		return (-1);
+	printf("n=%d\n", s.n);
+	printf("burnout=%d\n", s.time_to_burnout);
+	printf("compile=%d\n", s.time_to_compile);
+	printf("debug=%d\n", s.time_to_debug);
+	printf("refactor=%d\n", s.time_to_refactor);
+	printf("compiles=%d\n", s.compiles_required);
+	printf("cooldown=%d\n", s.dongle_cooldown);
+	printf("sched=%d\n", s.scheduler);
 	return (0);
 }

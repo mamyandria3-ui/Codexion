@@ -32,9 +32,8 @@ typedef struct s_shared
 	int	scheduler;
 }	t_shared;
 
-int		parse_args(int ac, char **argv, t_shared *s);
 int		ft_atoi_strict(const char *str, int *out);
 int		parse_scheduler(const char *str);
-void	print_usage(void);
+int		parse_args(int ac, char **argv, t_shared *s);
 
 #endif
