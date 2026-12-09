@@ -1,7 +1,7 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -pthread -I./includes
 NAME = codexion
-SOURCES = srcs/main.c srcs/parsing.c srcs/utils.c
+SOURCES = srcs/main.c srcs/parsing.c srcs/utils.c srcs/heap.c srcs/dongle.c
 OBJS = $(SOURCES:.c=.o)
 
 .PHONY: all clean fclean re

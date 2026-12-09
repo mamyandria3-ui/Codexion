@@ -52,8 +52,8 @@ int	parse_scheduler(const char *str)
 	if (!str)
 		return (-1);
 	if (strcmp(str, "fifo") == 0)
-		return (SCHED_FIFO);
+		return (CODEXION_FIFO);
 	if (strcmp(str, "edf") == 0)
-		return (SCHED_EDF);
+		return (CODEXION_EDF);
 	return (-1);
 }
