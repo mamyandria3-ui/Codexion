@@ -17,14 +17,15 @@ int	main(int argc, char **argv)
 	t_shared	s;
 
 	if (parse_args(argc, argv, &s) != 0)
-		return (-1);
-	printf("n=%d\n", s.n);
-	printf("burnout=%d\n", s.time_to_burnout);
-	printf("compile=%d\n", s.time_to_compile);
-	printf("debug=%d\n", s.time_to_debug);
-	printf("refactor=%d\n", s.time_to_refactor);
-	printf("compiles=%d\n", s.compiles_required);
-	printf("cooldown=%d\n", s.dongle_cooldown);
-	printf("sched=%d\n", s.scheduler);
+		return (1);
+	if (init_shared(&s) != 0)
+	{
+		cleanup_shared(&s);
+		return (1);
+	}
+	printf("init OK: n = %d\n", s.n);
+	printf("coders[0].id=%d\n", s.coders[0].id);
+	printf("dongles[0].available=%d\n", s.dongles[0].available);
+	cleanup_shared(&s);
 	return (0);
 }

@@ -17,9 +17,15 @@
 # include <stdio.h>
 # include <string.h>
 # include <pthread.h>
+# include <sys/time.h>
 
 # define CODEXION_FIFO 0
 # define CODEXION_EDF 1
+# define STATE_WAIT 0
+# define STATE_COMPILE 1
+# define STATE_DEBUG 2
+# define STATE_REFACTOR 3
+# define STATE_STOP 4
 
 typedef struct s_coder	t_coder;
 typedef struct s_shared	t_shared;
@@ -89,5 +95,8 @@ int			heap_empty(t_heap *h);
 int			take_dongle(t_shared *s, t_coder *c, int idx);
 void		release_dongle(t_shared *s, int idx);
 int			take_two_dongles(t_shared *s, t_coder *c);
+int			init_shared(t_shared *s);
+void		cleanup_shared(t_shared *s);
+long		get_time_ms(void);
 
 #endif
