@@ -5,27 +5,79 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 13:00:18 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/09 13:16:21 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/10 16:11:11 by christophe26      #+#    #+#             */
+/*   Updated: 2026/12/10 16:36:11 by christophe26     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-int	heap_init(t_heap *h, int capacity)
+static void	heap_swap(t_request *a, t_request *b)
 {
-	h->data = malloc(capacity * sizeof(t_request));
-	if (!h->data)
-		return (-1);
-	h->size = 0;
-	h->capacity = capacity;
-	return (0);
+	t_request	tmp;
+
+	tmp = *a;
+	*a = *b;
+	*b = tmp;
 }
 
-void	heap_free(t_heap *h)
+static void	sift_up(t_shared *s, t_heap *h, int i)
 {
-	free(h->data);
-	h->data = NULL;
-	h->size = 0;
-	h->capacity = 0;
+	int	parent;
+
+	while (i > 0)
+	{
+		parent = (i - 1) / 2;
+		if (req_priority(s, &h->data[i], &h->data[parent]) >= 0)
+			break ;
+		heap_swap(&h->data[i], &h->data[parent]);
+		i = parent;
+	}
+}
+
+static void	sift_down(t_shared *s, t_heap *h, int i)
+{
+	int	left;
+	int	right;
+	int	best;
+
+	while (1)
+	{
+		left = 2 * i + 1;
+		right = 2 * i + 2;
+		best = i;
+		if (left < h->size
+			&& req_priority(s, &h->data[left], &h->data[best]) < 0)
+			best = left;
+		if (right < h->size
+			&& req_priority(s, &h->data[right], &h->data[best]) < 0)
+			best = right;
+		if (best == i)
+			break ;
+		heap_swap(&h->data[i], &h->data[best]);
+		i = best;
+	}
+}
+
+void	heap_push(t_shared *s, t_heap *h, t_request req)
+{
+	if (h->size >= h->capacity)
+		return ;
+	h->data[h->size] = req;
+	h->size++;
+	sift_up(s, h, h->size - 1);
+}
+
+t_request	heap_pop(t_shared *s, t_heap *h)
+{
+	t_request	res;
+
+	res = h->data[0];
+	h->size--;
+	if (h->size > 0)
+	{
+		h->data[0] = h->data[h->size];
+		sift_down(s, h, 0);
+	}
+	return (res);
 }
