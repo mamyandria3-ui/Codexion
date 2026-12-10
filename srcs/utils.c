@@ -57,3 +57,20 @@ int	parse_scheduler(const char *str)
 		return (CODEXION_EDF);
 	return (-1);
 }
+
+int	is_stop(t_shared *s)
+{
+	int	val;
+
+	pthread_mutex_lock(&s->state_mutex);
+	val = s->stop;
+	pthread_mutex_unlock(&s->state_mutex);
+	return (val);
+}
+
+void	set_stop(t_shared *s)
+{
+	pthread_mutex_lock(&s->state_mutex);
+	s->stop = 1;
+	pthread_mutex_unlock(&s->state_mutex);
+}

@@ -91,6 +91,42 @@ static void	test_heap_edf_tiebreak(void)
 	heap_free(&h);
 }
 
+static void	test_release(t_shared *s)
+{
+	long	before;
+	long	after;
+
+	before = get_time_ms();
+	release_dongle(s, 0);
+	after = get_time_ms();
+	if (s->dongles[0].available == 1)
+		printf("OK available=1\n");
+	else
+		printf("FAIL available=%d\n", s->dongles[0].available);
+	if (s->dongles[0].cooldown_until >= before + s->dongle_cooldown
+		&& s->dongles[0].cooldown_until <= after + s->dongle_cooldown)
+		printf("OK cooldown set\n");
+	else
+		printf("FAIL cooldown=%ld (attendu entre %ld et %ld)\n",
+			s->dongles[0].cooldown_until,
+			before + s->dongle_cooldown,
+			after + s->dongle_cooldown);
+}
+
+static void	test_stop(t_shared *s)
+{
+	if (is_stop(s) == 0)
+		printf("OK is_stop=0 au debut\n");
+	else
+		printf("FAIL is_stop != 0\n");
+	set_stop(s);
+	if (is_stop(s) == 1)
+		printf("OK is_stop=1 apres set\n");
+	else
+		printf("FAIL is_stop != 1 apres set\n");
+	s->stop = 0;   /* remettre à 0 pour ne pas casser la suite */
+}
+
 int	main(int argc, char **argv)
 {
 	t_shared	s;
@@ -123,6 +159,8 @@ int	main(int argc, char **argv)
 	if (req_priority(&s, &a, &b) < 0)
 		fprintf(stderr, "OK edf b prioritaire\n");
 
+	test_stop(&s);
+	test_release(&s);
 	printf("init OK: n = %d\n", s.n);
 	printf("coders[0].id=%d\n", s.coders[0].id);
 	printf("dongles[0].available=%d\n", s.dongles[0].available);
