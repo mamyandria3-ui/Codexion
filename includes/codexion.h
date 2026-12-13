@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 20:32:06 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/08 20:32:27 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/13 10:02:23 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/13 17:54:00 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,24 +83,26 @@ struct s_shared
 	pthread_t		monitor_thread;
 };
 
-int			ft_atoi_strict(const char *str, int *out);
-int			parse_scheduler(const char *str);
-int			parse_args(int ac, char **argv, t_shared *s);
-int			heap_init(t_heap *h, int capacity);
-void		heap_free(t_heap *h);
-void		heap_push(t_shared *s, t_heap *h, t_request req);
-t_request	heap_pop(t_shared *s, t_heap *h);
-t_request	*heap_peek(t_heap *h);
-int			heap_empty(t_heap *h);
-int			take_dongle(t_shared *s, t_coder *c, int idx);
-void		release_dongle(t_shared *s, int idx);
-int			take_two_dongles(t_shared *s, t_coder *c);
-int			init_shared(t_shared *s);
-void		cleanup_shared(t_shared *s);
-long		get_time_ms(void);
-long		coder_deadline(t_shared *s, t_coder *c);
-int			req_priority(t_shared *s, t_request *a, t_request *b);
-int			is_stop(t_shared *s);
-void		set_stop(t_shared *s);
+int				ft_atoi_strict(const char *str, int *out);
+int				parse_scheduler(const char *str);
+int				parse_args(int ac, char **argv, t_shared *s);
+int				heap_init(t_heap *h, int capacity);
+void			heap_free(t_heap *h);
+void			heap_push(t_shared *s, t_heap *h, t_request req);
+t_request		heap_pop(t_shared *s, t_heap *h);
+t_request		*heap_peek(t_heap *h);
+int				heap_empty(t_heap *h);
+int				take_dongle(t_shared *s, t_coder *c, int idx);
+void			release_dongle(t_shared *s, int idx);
+int				take_two_dongles(t_shared *s, t_coder *c);
+int				init_shared(t_shared *s);
+void			cleanup_shared(t_shared *s);
+long			get_time_ms(void);
+long			coder_deadline(t_shared *s, t_coder *c);
+int				req_priority(t_shared *s, t_request *a, t_request *b);
+int				is_stop(t_shared *s);
+void			set_stop(t_shared *s);
+struct timespec	ms_to_timespec(long ms);
+long			compute_wait(t_dongle *d, int coder_id);
 
 #endif

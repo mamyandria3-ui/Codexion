@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   time_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 17:05:19 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/09 17:07:40 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/13 10:05:27 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/13 17:48:57 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,4 +18,25 @@ long	get_time_ms(void)
 
 	gettimeofday(&tv, NULL);
 	return (tv.tv_sec * 1000L + tv.tv_usec / 1000L);
+}
+
+struct timespec	ms_to_timespec(long ms)
+{
+	struct timespec	ts;
+
+	ts.tv_sec = ms / 1000;
+	ts.tv_nsec = (ms % 1000) * 1000000L;
+	return (ts);
+}
+
+long	compute_wait(t_dongle *d, int coder_id)
+{
+	long	target;
+
+	if ((heap_peek(&d->queue)->coder_id == coder_id)
+		&& (get_time_ms() < d->cooldown_until))
+		target = d->cooldown_until;
+	else
+		target = get_time_ms() + 5;
+	return (target);
 }

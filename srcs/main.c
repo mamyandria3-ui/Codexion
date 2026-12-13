@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 20:39:06 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/08 20:39:49 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/13 10:04:37 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/13 17:22:30 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,58 @@ static void	test_stop(t_shared *s)
 		printf("OK is_stop=1 apres set\n");
 	else
 		printf("FAIL is_stop != 1 apres set\n");
-	s->stop = 0;   /* remettre à 0 pour ne pas casser la suite */
+	s->stop = 0;
+}
+
+static void	test_take_dongle(t_shared *s)
+{
+	t_coder	*c;
+	int		ret;
+
+	c = &s->coders[0];
+	s->dongles[0].available = 1;
+	s->dongles[0].cooldown_until = 0;
+	ret = take_dongle(s, c, 0);
+	if (ret == 0 && s->dongles[0].available == 0)
+		printf("OK take dongle 0\n");
+	else
+		printf("FAIL take dongle 0 ret=%d avail=%d\n",
+			ret, s->dongles[0].available);
+
+	set_stop(s);
+	ret = take_dongle(s, c, 0);
+	if (ret == -1)
+		printf("OK take bloque puis stop\n");
+	else
+		printf("FAIL take bloque ret=%d\n", ret);
+	s->stop = 0;
+}
+
+static void	test_take_two(t_shared *s)
+{
+	t_coder	*c;
+	int		ret;
+
+	s->dongles[0].available = 1;
+	s->dongles[0].cooldown_until = 0;
+
+	c = &s->coders[0];
+	ret = take_two_dongles(s, c);
+	if (ret == 0 && s->dongles[0].available == 0 && s->dongles[1].available == 0)
+		printf("OK take_two n=5\n");
+	else
+		printf("FAIL take_two ret=%d av0=%d av1=%d\n",
+			ret, s->dongles[0].available, s->dongles[1].available);
+	release_dongle(s, 0);
+	release_dongle(s, 1);
+
+	set_stop(s);
+	ret = take_two_dongles(s, c);
+	if (ret == -1)
+		printf("OK take_two stop\n");
+	else
+		printf("FAIL take_two stop ret=%d\n", ret);
+	s->stop = 0;
 }
 
 int	main(int argc, char **argv)
@@ -146,7 +197,7 @@ int	main(int argc, char **argv)
 	t_request	b = {2, 1, 100};
 
 	s2.scheduler = CODEXION_FIFO;
-	
+
 	if (req_priority(&s2, &a, &b) < 0)
 		fprintf(stderr, "OK fifo a avant b\n");
 	if (req_priority(&s2, &b, &a) > 0)
@@ -161,6 +212,8 @@ int	main(int argc, char **argv)
 
 	test_stop(&s);
 	test_release(&s);
+	test_take_dongle(&s);
+	test_take_two(&s);
 	printf("init OK: n = %d\n", s.n);
 	printf("coders[0].id=%d\n", s.coders[0].id);
 	printf("dongles[0].available=%d\n", s.dongles[0].available);
