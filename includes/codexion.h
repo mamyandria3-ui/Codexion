@@ -113,5 +113,8 @@ void			log_compiling(t_shared *s, int id);
 void			log_debugging(t_shared *s, int id);
 void			log_refactoring(t_shared *s, int id);
 void			log_burnout(t_shared *s, int id);
+void			*monitor_routine(void *arg);
+int				start_simulation(t_shared *s);
+void			join_all(t_shared *s);
 
 #endif

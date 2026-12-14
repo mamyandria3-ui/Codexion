@@ -35,7 +35,7 @@ static int	do_compile(t_shared *s, t_coder *c)
 
 	first = c->id - 1;
 	second = c->id % s->n;
-	if (first < second)
+	if (first > second)
 	{
 		tmp = first;
 		first = second;

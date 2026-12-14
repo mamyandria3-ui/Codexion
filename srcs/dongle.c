@@ -72,6 +72,7 @@ int	take_dongle(t_shared *s, t_coder *c, int idx)
 	heap_pop(s, &d->queue);
 	d->available = 0;
 	pthread_mutex_unlock(&d->mutex);
+	log_take(s, c->id);
 	return (0);
 }
 
@@ -85,7 +86,7 @@ int	take_two_dongles(t_shared *s, t_coder *c)
 		return (take_dongle(s, c, 0));
 	first = c->id - 1;
 	second = c->id % s->n;
-	if (first < second)
+	if (first > second)
 	{
 		tmp = first;
 		first = second;

@@ -71,3 +71,35 @@ int	init_shared(t_shared *s)
 	init_coders(s);
 	return (0);
 }
+
+int	start_simulation(t_shared *s)
+{
+	int	i;
+
+	i = 0;
+	s->start_ms = get_time_ms();
+	while (i < s->n)
+	{
+		if (pthread_create(&s->coders[i].thread, NULL,
+				coder_routine, &s->coders[i]) != 0)
+			return (-1);
+		i++;
+	}
+	if (pthread_create(&s->monitor_thread, NULL,
+			monitor_routine, s) != 0)
+		return (-1);
+	return (0);
+}
+
+void	join_all(t_shared *s)
+{
+	int	i;
+
+	i = 0;
+	while (i < s->n)
+	{
+		pthread_join(s->coders[i].thread, NULL);
+		i++;
+	}
+	pthread_join(s->monitor_thread, NULL);
+}
