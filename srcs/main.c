@@ -178,6 +178,30 @@ static void	test_take_two(t_shared *s)
 	s->stop = 0;
 }
 
+static void	test_coder_single(t_shared *s)
+{
+	pthread_t	t;
+	long		before;
+
+	before = get_time_ms();
+	s->coders[0].compiles_done = 0;
+	s->coders[0].last_compile_start = before;
+	s->stop = 0;
+	/* lancer UN SEUL codeur, sans monitor, pour vérifier qu'il compile */
+	if (pthread_create(&t, NULL, coder_routine, &s->coders[0]) != 0)
+	{
+		printf("FAIL create\n");
+		return ;
+	}
+	usleep(s->time_to_compile * 1000 + 500000);
+	set_stop(s);
+	pthread_join(t, NULL);
+	if (s->coders[0].compiles_done >= 1)
+		printf("OK coder a compile (%d fois)\n", s->coders[0].compiles_done);
+	else
+		printf("FAIL compiles=%d\n", s->coders[0].compiles_done);
+}
+
 int	main(int argc, char **argv)
 {
 	t_shared	s;
@@ -214,6 +238,7 @@ int	main(int argc, char **argv)
 	test_release(&s);
 	test_take_dongle(&s);
 	test_take_two(&s);
+	test_coder_single(&s);
 	printf("init OK: n = %d\n", s.n);
 	printf("coders[0].id=%d\n", s.coders[0].id);
 	printf("dongles[0].available=%d\n", s.dongles[0].available);

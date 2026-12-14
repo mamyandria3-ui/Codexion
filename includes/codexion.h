@@ -18,6 +18,7 @@
 # include <string.h>
 # include <pthread.h>
 # include <sys/time.h>
+# include <unistd.h>
 
 # define CODEXION_FIFO 0
 # define CODEXION_EDF 1
@@ -104,5 +105,13 @@ int				is_stop(t_shared *s);
 void			set_stop(t_shared *s);
 struct timespec	ms_to_timespec(long ms);
 long			compute_wait(t_dongle *d, int coder_id);
+void			*coder_routine(void *arg);
+void			sleep_ms(t_shared *s, long ms);
+long			elapsed_ms(t_shared *s);
+void			log_take(t_shared *s, int id);
+void			log_compiling(t_shared *s, int id);
+void			log_debugging(t_shared *s, int id);
+void			log_refactoring(t_shared *s, int id);
+void			log_burnout(t_shared *s, int id);
 
 #endif

@@ -1,0 +1,80 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   coder.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 15:54:50 by christophe26      #+#    #+#             */
+/*   Updated: 2026/12/14 16:26:00 by christophe26     ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "codexion.h"
+
+static int	coder_should_stop(t_shared *s, t_coder *c)
+{
+	int	result;
+
+	pthread_mutex_lock(&s->state_mutex);
+	if (s->stop)
+		result = 1;
+	else if (c->compiles_done >= s->compiles_required)
+		result = 1;
+	else
+		result = 0;
+	pthread_mutex_unlock(&s->state_mutex);
+	return (result);
+}
+
+static int	do_compile(t_shared *s, t_coder *c)
+{
+	int	first;
+	int	second;
+	int	tmp;
+
+	first = c->id - 1;
+	second = c->id % s->n;
+	if (first < second)
+	{
+		tmp = first;
+		first = second;
+		second = tmp;
+	}
+	if (take_two_dongles(s, c) != 0)
+		return (-1);
+	pthread_mutex_lock(&s->state_mutex);
+	c->last_compile_start = get_time_ms();
+	pthread_mutex_unlock(&s->state_mutex);
+	log_compiling(s, c->id);
+	sleep_ms(s, s->time_to_compile);
+	release_dongle(s, first);
+	release_dongle(s, second);
+	pthread_mutex_lock(&s->state_mutex);
+	c->compiles_done++;
+	pthread_mutex_unlock(&s->state_mutex);
+	return (0);
+}
+
+void	*coder_routine(void *arg)
+{
+	t_coder		*c;
+	t_shared	*s;
+
+	c = (t_coder *)arg;
+	s = c->shared;
+	while (!coder_should_stop(s, c))
+	{
+		if (do_compile(s, c) != 0)
+			break ;
+		if (coder_should_stop(s, c))
+			break ;
+		log_debugging(s, c->id);
+		sleep_ms(s, s->time_to_debug);
+		if (coder_should_stop(s, c))
+			break ;
+		log_refactoring(s, c->id);
+		sleep_ms(s, s->time_to_refactor);
+	}
+	return (NULL);
+}

@@ -40,3 +40,19 @@ long	compute_wait(t_dongle *d, int coder_id)
 		target = get_time_ms() + 5;
 	return (target);
 }
+
+void	sleep_ms(t_shared *s, long ms)
+{
+	long	deadline;
+
+	deadline = get_time_ms() + ms;
+	while ((get_time_ms() < deadline) && !is_stop(s))
+	{
+		usleep(500);
+	}
+}
+
+long	elapsed_ms(t_shared *s)
+{
+	return (get_time_ms() - s->start_ms);
+}
