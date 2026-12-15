@@ -55,6 +55,7 @@ int	parse_scheduler(const char *str)
 		return (CODEXION_FIFO);
 	if (strcmp(str, "edf") == 0)
 		return (CODEXION_EDF);
+	fprintf(stderr, "Error: scheduler must be fifo or edf\n");
 	return (-1);
 }
 
