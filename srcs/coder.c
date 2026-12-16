@@ -27,12 +27,17 @@ static int	coder_should_stop(t_shared *s, t_coder *c)
 	return (result);
 }
 
-static int	do_compile(t_shared *s, t_coder *c)
+static void	release_two_dongles(t_shared*s, t_coder *c)
 {
 	int	first;
 	int	second;
 	int	tmp;
 
+	if (s->n == 1)
+	{
+		release_dongle(s, 0);
+		return ;
+	}
 	first = c->id - 1;
 	second = c->id % s->n;
 	if (first > second)
@@ -41,6 +46,12 @@ static int	do_compile(t_shared *s, t_coder *c)
 		first = second;
 		second = tmp;
 	}
+	release_dongle(s, first);
+	release_dongle(s, second);
+}
+
+static int	do_compile(t_shared *s, t_coder *c)
+{
 	if (take_two_dongles(s, c) != 0)
 		return (-1);
 	pthread_mutex_lock(&s->state_mutex);
@@ -48,8 +59,8 @@ static int	do_compile(t_shared *s, t_coder *c)
 	pthread_mutex_unlock(&s->state_mutex);
 	log_compiling(s, c->id);
 	sleep_ms(s, s->time_to_compile);
-	release_dongle(s, first);
-	release_dongle(s, second);
+	release_two_dongles(s, c);
+	log_debugging(s, c->id);
 	pthread_mutex_lock(&s->state_mutex);
 	c->compiles_done++;
 	pthread_mutex_unlock(&s->state_mutex);
@@ -69,7 +80,6 @@ void	*coder_routine(void *arg)
 			break ;
 		if (coder_should_stop(s, c))
 			break ;
-		log_debugging(s, c->id);
 		sleep_ms(s, s->time_to_debug);
 		if (coder_should_stop(s, c))
 			break ;

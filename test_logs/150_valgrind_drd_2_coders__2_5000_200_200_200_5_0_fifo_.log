@@ -1,0 +1,60 @@
+=== TEST: valgrind/drd 2 coders [2 5000 200 200 200 5 0 fifo] ===
+Date    : 2026-12-16 18:46:10
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --tool=drd ./codexion 2 5000 200 200 200 5 0 fifo 
+Timeout     : 120s
+Return code : 0
+--- stdout (first 5000 lines) ---
+39 1 has taken a dongle
+52 1 has taken a dongle
+53 1 is compiling
+259 1 is debugging
+262 2 has taken a dongle
+262 2 has taken a dongle
+262 2 is compiling
+462 1 is refactoring
+464 2 is debugging
+663 1 has taken a dongle
+664 1 has taken a dongle
+664 1 is compiling
+665 2 is refactoring
+864 1 is debugging
+865 2 has taken a dongle
+866 2 has taken a dongle
+866 2 is compiling
+1064 1 is refactoring
+1066 2 is debugging
+1265 1 has taken a dongle
+1265 1 has taken a dongle
+1265 1 is compiling
+1266 2 is refactoring
+1465 1 is debugging
+1466 2 has taken a dongle
+1467 2 has taken a dongle
+1467 2 is compiling
+1665 1 is refactoring
+1667 2 is debugging
+1865 1 has taken a dongle
+1865 1 has taken a dongle
+1865 1 is compiling
+1867 2 is refactoring
+2066 1 is debugging
+2068 2 has taken a dongle
+2068 2 has taken a dongle
+2068 2 is compiling
+2267 1 is refactoring
+2268 2 is debugging
+2467 1 has taken a dongle
+2467 1 has taken a dongle
+2467 1 is compiling
+2469 2 is refactoring
+2668 1 is debugging
+2672 2 has taken a dongle
+2672 2 has taken a dongle
+2672 2 is compiling
+2872 2 is debugging
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

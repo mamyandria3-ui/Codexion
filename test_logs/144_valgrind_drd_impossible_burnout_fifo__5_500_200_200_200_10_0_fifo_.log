@@ -1,0 +1,34 @@
+=== TEST: valgrind/drd impossible burnout fifo [5 500 200 200 200 10 0 fifo] ===
+Date    : 2026-12-16 18:45:53
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --tool=drd ./codexion 5 500 200 200 200 10 0 fifo 
+Timeout     : 120s
+Return code : 0
+--- stdout (first 5000 lines) ---
+39 1 has taken a dongle
+52 1 has taken a dongle
+54 1 is compiling
+82 3 has taken a dongle
+82 3 has taken a dongle
+82 3 is compiling
+260 1 is debugging
+262 5 has taken a dongle
+262 5 has taken a dongle
+263 5 is compiling
+265 2 has taken a dongle
+283 2 has taken a dongle
+283 2 is compiling
+284 3 is debugging
+286 4 has taken a dongle
+462 1 is refactoring
+465 5 is debugging
+468 4 has taken a dongle
+468 4 is compiling
+483 2 is debugging
+485 3 is refactoring
+555 1 burned out
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

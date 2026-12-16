@@ -1,0 +1,44 @@
+=== TEST: valgrind/helgrind 1 coder -> burnout [1 800 200 200 200 10 0 fifo] ===
+Date    : 2026-12-16 18:45:46
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --tool=helgrind ./codexion 1 800 200 200 200 10 0 fifo 
+Timeout     : 120s
+Return code : 42
+--- stdout (first 5000 lines) ---
+23 1 has taken a dongle
+794 1 burned out
+--- stderr (first 200 lines) ---
+==19004== ---Thread-Announcement------------------------------------------
+==19004== 
+==19004== Thread #2 was created
+==19004==    at 0x498EA63: clone (clone.S:76)
+==19004==    by 0x498F95E: __clone_internal (clone-internal.c:83)
+==19004==    by 0x48FD6D8: create_thread (pthread_create.c:295)
+==19004==    by 0x48FE1FF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==19004==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19004==    by 0x10A381: start_simulation (in /home/christophe26/42/codexion/codexion)
+==19004==    by 0x109434: main (in /home/christophe26/42/codexion/codexion)
+==19004== 
+==19004== ----------------------------------------------------------------
+==19004== 
+==19004== Thread #2: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==19004==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19004==    by 0x48FD02E: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==19004==    by 0x48FD02E: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==19004==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19004==    by 0x109D2B: wait_dongle (in /home/christophe26/42/codexion/codexion)
+==19004==    by 0x109EA6: take_dongle (in /home/christophe26/42/codexion/codexion)
+==19004==    by 0x109F89: take_two_dongles (in /home/christophe26/42/codexion/codexion)
+==19004==    by 0x10AF18: do_compile (in /home/christophe26/42/codexion/codexion)
+==19004==    by 0x10B01B: coder_routine (in /home/christophe26/42/codexion/codexion)
+==19004==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19004==    by 0x48FDAC2: start_thread (pthread_create.c:442)
+==19004==    by 0x498EA73: clone (clone.S:100)
+==19004== 
+
+=== VERDICT: FAIL ===
+==19004== ---Thread-Announcement------------------------------------------
+==19004== 
+==19004== Thread #2 was created

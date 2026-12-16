@@ -1,0 +1,84 @@
+=== TEST: impossible 50 coders edf [50 100 500 100 100 5 0 edf] ===
+Date    : 2026-12-16 18:44:49
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion 50 100 500 100 100 5 0 edf 
+Timeout     : 15s
+Return code : 0
+--- stdout (first 5000 lines) ---
+0 1 has taken a dongle
+0 1 has taken a dongle
+0 1 is compiling
+0 4 has taken a dongle
+0 4 has taken a dongle
+0 4 is compiling
+0 6 has taken a dongle
+0 6 has taken a dongle
+0 6 is compiling
+0 3 has taken a dongle
+0 8 has taken a dongle
+0 8 has taken a dongle
+0 8 is compiling
+1 10 has taken a dongle
+1 10 has taken a dongle
+1 10 is compiling
+1 12 has taken a dongle
+1 12 has taken a dongle
+1 12 is compiling
+1 14 has taken a dongle
+1 14 has taken a dongle
+1 14 is compiling
+1 16 has taken a dongle
+1 16 has taken a dongle
+1 16 is compiling
+1 18 has taken a dongle
+1 18 has taken a dongle
+1 18 is compiling
+1 20 has taken a dongle
+1 20 has taken a dongle
+1 20 is compiling
+1 24 has taken a dongle
+1 24 has taken a dongle
+1 24 is compiling
+1 26 has taken a dongle
+1 26 has taken a dongle
+1 26 is compiling
+1 29 has taken a dongle
+1 29 has taken a dongle
+1 29 is compiling
+1 31 has taken a dongle
+1 31 has taken a dongle
+1 31 is compiling
+2 33 has taken a dongle
+2 33 has taken a dongle
+2 33 is compiling
+2 35 has taken a dongle
+2 35 has taken a dongle
+2 35 is compiling
+2 38 has taken a dongle
+2 38 has taken a dongle
+2 38 is compiling
+2 41 has taken a dongle
+2 41 has taken a dongle
+2 41 is compiling
+2 44 has taken a dongle
+2 44 has taken a dongle
+2 44 is compiling
+2 47 has taken a dongle
+2 47 has taken a dongle
+2 47 is compiling
+2 43 has taken a dongle
+2 40 has taken a dongle
+2 46 has taken a dongle
+2 49 has taken a dongle
+2 49 has taken a dongle
+2 49 is compiling
+2 37 has taken a dongle
+2 28 has taken a dongle
+2 23 has taken a dongle
+2 22 has taken a dongle
+100 1 burned out
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

@@ -1,0 +1,36 @@
+=== TEST: valgrind/drd [Medium] cooldown 800 fifo [5 3000 200 200 200 10 800 fifo] ===
+Date    : 2026-12-16 18:48:06
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --tool=drd ./codexion 5 3000 200 200 200 10 800 fifo 
+Timeout     : 240s
+Return code : 0
+--- stdout (first 5000 lines) ---
+39 1 has taken a dongle
+52 1 has taken a dongle
+53 1 is compiling
+81 3 has taken a dongle
+82 3 has taken a dongle
+82 3 is compiling
+261 1 is debugging
+282 3 is debugging
+463 1 is refactoring
+483 3 is refactoring
+1056 5 has taken a dongle
+1056 5 has taken a dongle
+1057 5 is compiling
+1060 2 has taken a dongle
+1082 4 has taken a dongle
+1084 3 has taken a dongle
+1259 5 is debugging
+1459 5 is refactoring
+2059 1 has taken a dongle
+2062 4 has taken a dongle
+2063 4 is compiling
+2263 4 is debugging
+2463 4 is refactoring
+2994 2 burned out
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

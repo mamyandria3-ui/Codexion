@@ -1,0 +1,189 @@
+=== TEST: valgrind/helgrind cooldown 0 [5 5000 200 200 200 5 0 fifo] ===
+Date    : 2026-12-16 18:46:22
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --tool=helgrind ./codexion 5 5000 200 200 200 5 0 fifo 
+Timeout     : 240s
+Return code : 42
+--- stdout (first 5000 lines) ---
+26 1 has taken a dongle
+39 1 has taken a dongle
+40 1 is compiling
+59 3 has taken a dongle
+59 3 has taken a dongle
+60 3 is compiling
+245 1 is debugging
+254 2 has taken a dongle
+256 5 has taken a dongle
+256 5 has taken a dongle
+257 5 is compiling
+264 2 has taken a dongle
+265 2 is compiling
+266 3 is debugging
+267 4 has taken a dongle
+448 1 is refactoring
+459 5 is debugging
+459 4 has taken a dongle
+460 4 is compiling
+465 2 is debugging
+467 3 is refactoring
+648 1 has taken a dongle
+649 1 has taken a dongle
+649 1 is compiling
+659 5 is refactoring
+660 4 is debugging
+666 2 is refactoring
+667 3 has taken a dongle
+668 3 has taken a dongle
+668 3 is compiling
+850 1 is debugging
+861 5 has taken a dongle
+861 5 has taken a dongle
+861 5 is compiling
+862 4 is refactoring
+867 2 has taken a dongle
+869 3 is debugging
+870 2 has taken a dongle
+870 2 is compiling
+1052 1 is refactoring
+1061 5 is debugging
+1062 4 has taken a dongle
+1063 4 has taken a dongle
+1063 4 is compiling
+1072 2 is debugging
+1072 3 is refactoring
+1253 1 has taken a dongle
+1253 1 has taken a dongle
+1253 1 is compiling
+1261 5 is refactoring
+1263 4 is debugging
+1273 3 has taken a dongle
+1274 3 has taken a dongle
+1274 3 is compiling
+1274 2 is refactoring
+1454 1 is debugging
+1461 5 has taken a dongle
+1462 5 has taken a dongle
+1462 5 is compiling
+1464 4 is refactoring
+1475 3 is debugging
+1476 2 has taken a dongle
+1477 2 has taken a dongle
+1477 2 is compiling
+1655 1 is refactoring
+1663 5 is debugging
+1664 4 has taken a dongle
+1665 4 has taken a dongle
+1665 4 is compiling
+1675 3 is refactoring
+1677 2 is debugging
+1855 1 has taken a dongle
+1856 1 has taken a dongle
+1856 1 is compiling
+1863 5 is refactoring
+1865 4 is debugging
+1877 3 has taken a dongle
+1877 3 has taken a dongle
+1878 3 is compiling
+1879 2 is refactoring
+2056 1 is debugging
+2063 5 has taken a dongle
+2064 5 has taken a dongle
+2064 5 is compiling
+2065 4 is refactoring
+2078 3 is debugging
+2088 2 has taken a dongle
+2088 2 has taken a dongle
+2089 2 is compiling
+2260 1 is refactoring
+2264 5 is debugging
+2265 4 has taken a dongle
+2266 4 has taken a dongle
+2266 4 is compiling
+2281 3 is refactoring
+2289 2 is debugging
+2461 1 has taken a dongle
+2461 1 has taken a dongle
+2461 1 is compiling
+2464 5 is refactoring
+2466 4 is debugging
+2482 3 has taken a dongle
+2482 3 has taken a dongle
+2483 3 is compiling
+2490 2 is refactoring
+2662 1 is debugging
+2667 5 has taken a dongle
+2668 5 has taken a dongle
+2668 5 is compiling
+2671 4 is refactoring
+2683 3 is debugging
+2690 2 has taken a dongle
+2690 2 has taken a dongle
+2691 2 is compiling
+2868 5 is debugging
+2871 4 has taken a dongle
+2872 4 has taken a dongle
+2872 4 is compiling
+2891 2 is debugging
+3072 4 is debugging
+--- stderr (first 200 lines) ---
+==19188== ---Thread-Announcement------------------------------------------
+==19188== 
+==19188== Thread #3 was created
+==19188==    at 0x498EA63: clone (clone.S:76)
+==19188==    by 0x498F95E: __clone_internal (clone-internal.c:83)
+==19188==    by 0x48FD6D8: create_thread (pthread_create.c:295)
+==19188==    by 0x48FE1FF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==19188==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19188==    by 0x10A381: start_simulation (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x109434: main (in /home/christophe26/42/codexion/codexion)
+==19188== 
+==19188== ----------------------------------------------------------------
+==19188== 
+==19188== Thread #3: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==19188==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19188==    by 0x48FD02E: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==19188==    by 0x48FD02E: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==19188==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19188==    by 0x109D2B: wait_dongle (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x109EA6: take_dongle (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x109F68: take_two_dongles (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x10AF18: do_compile (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x10B01B: coder_routine (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19188==    by 0x48FDAC2: start_thread (pthread_create.c:442)
+==19188==    by 0x498EA73: clone (clone.S:100)
+==19188== 
+==19188== ---Thread-Announcement------------------------------------------
+==19188== 
+==19188== Thread #5 was created
+==19188==    at 0x498EA63: clone (clone.S:76)
+==19188==    by 0x498F95E: __clone_internal (clone-internal.c:83)
+==19188==    by 0x48FD6D8: create_thread (pthread_create.c:295)
+==19188==    by 0x48FE1FF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==19188==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19188==    by 0x10A381: start_simulation (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x109434: main (in /home/christophe26/42/codexion/codexion)
+==19188== 
+==19188== ----------------------------------------------------------------
+==19188== 
+==19188== Thread #5: pthread_cond_{signal,broadcast}: associated lock is not held by calling thread
+==19188==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19188==    by 0x48FD02E: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==19188==    by 0x48FD02E: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==19188==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19188==    by 0x109D2B: wait_dongle (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x109EA6: take_dongle (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x109F68: take_two_dongles (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x10AF18: do_compile (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x10B01B: coder_routine (in /home/christophe26/42/codexion/codexion)
+==19188==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19188==    by 0x48FDAC2: start_thread (pthread_create.c:442)
+==19188==    by 0x498EA73: clone (clone.S:100)
+==19188== 
+
+=== VERDICT: FAIL ===
+==19188== ---Thread-Announcement------------------------------------------
+==19188== 
+==19188== Thread #3 was created

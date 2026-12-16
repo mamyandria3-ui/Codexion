@@ -1,0 +1,28 @@
+=== TEST: N=1 fifo [4 1000 100 100 100 1 10 fifo] ===
+Date    : 2026-12-16 18:44:17
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion 4 1000 100 100 100 1 10 fifo 
+Timeout     : 20s
+Return code : 0
+--- stdout (first 5000 lines) ---
+0 1 has taken a dongle
+0 1 has taken a dongle
+0 1 is compiling
+0 3 has taken a dongle
+0 3 has taken a dongle
+0 3 is compiling
+100 1 is debugging
+100 3 is debugging
+110 4 has taken a dongle
+110 4 has taken a dongle
+110 4 is compiling
+110 2 has taken a dongle
+110 2 has taken a dongle
+110 2 is compiling
+210 2 is debugging
+210 4 is debugging
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

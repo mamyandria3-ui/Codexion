@@ -1,0 +1,26 @@
+=== TEST: impossible 10 coders edf [10 200 300 100 100 5 0 edf] ===
+Date    : 2026-12-16 18:44:49
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion 10 200 300 100 100 5 0 edf 
+Timeout     : 15s
+Return code : 0
+--- stdout (first 5000 lines) ---
+0 1 has taken a dongle
+0 1 has taken a dongle
+0 1 is compiling
+0 3 has taken a dongle
+0 3 has taken a dongle
+0 3 is compiling
+1 5 has taken a dongle
+1 5 has taken a dongle
+1 5 is compiling
+1 8 has taken a dongle
+1 8 has taken a dongle
+1 8 is compiling
+1 7 has taken a dongle
+200 1 burned out
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

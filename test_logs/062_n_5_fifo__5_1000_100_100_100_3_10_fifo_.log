@@ -1,0 +1,82 @@
+=== TEST: n=5 fifo [5 1000 100 100 100 3 10 fifo] ===
+Date    : 2026-12-16 18:43:52
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion 5 1000 100 100 100 3 10 fifo 
+Timeout     : 40s
+Return code : 0
+--- stdout (first 5000 lines) ---
+0 1 has taken a dongle
+0 1 has taken a dongle
+0 1 is compiling
+1 4 has taken a dongle
+1 4 has taken a dongle
+1 4 is compiling
+1 3 has taken a dongle
+100 1 is debugging
+101 4 is debugging
+110 5 has taken a dongle
+110 2 has taken a dongle
+111 3 has taken a dongle
+111 5 has taken a dongle
+111 5 is compiling
+111 3 is compiling
+200 1 is refactoring
+201 4 is refactoring
+211 3 is debugging
+211 5 is debugging
+221 2 has taken a dongle
+221 2 is compiling
+300 1 has taken a dongle
+301 4 has taken a dongle
+301 4 has taken a dongle
+301 4 is compiling
+311 3 is refactoring
+311 5 is refactoring
+321 2 is debugging
+331 1 has taken a dongle
+331 1 is compiling
+401 4 is debugging
+411 3 has taken a dongle
+411 3 has taken a dongle
+411 3 is compiling
+421 2 is refactoring
+431 1 is debugging
+441 5 has taken a dongle
+441 5 has taken a dongle
+441 5 is compiling
+501 4 is refactoring
+511 3 is debugging
+521 2 has taken a dongle
+521 2 has taken a dongle
+521 2 is compiling
+531 1 is refactoring
+541 5 is debugging
+601 4 has taken a dongle
+601 4 has taken a dongle
+601 4 is compiling
+611 3 is refactoring
+621 2 is debugging
+631 1 has taken a dongle
+631 1 has taken a dongle
+631 1 is compiling
+641 5 is refactoring
+701 4 is debugging
+711 3 has taken a dongle
+711 3 has taken a dongle
+711 3 is compiling
+721 2 is refactoring
+731 1 is debugging
+741 5 has taken a dongle
+741 5 has taken a dongle
+741 5 is compiling
+811 3 is debugging
+821 2 has taken a dongle
+821 2 has taken a dongle
+821 2 is compiling
+841 5 is debugging
+921 2 is debugging
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

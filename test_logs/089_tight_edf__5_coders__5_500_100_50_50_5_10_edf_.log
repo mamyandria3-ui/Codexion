@@ -1,0 +1,132 @@
+=== TEST: tight edf, 5 coders [5 500 100 50 50 5 10 edf] ===
+Date    : 2026-12-16 18:44:28
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion 5 500 100 50 50 5 10 edf 
+Timeout     : 40s
+Return code : 0
+--- stdout (first 5000 lines) ---
+0 1 has taken a dongle
+1 1 has taken a dongle
+1 1 is compiling
+1 3 has taken a dongle
+1 3 has taken a dongle
+1 3 is compiling
+101 3 is debugging
+101 1 is debugging
+111 4 has taken a dongle
+111 4 has taken a dongle
+111 4 is compiling
+111 5 has taken a dongle
+111 2 has taken a dongle
+111 2 has taken a dongle
+111 2 is compiling
+151 3 is refactoring
+151 1 is refactoring
+211 2 is debugging
+211 4 is debugging
+221 3 has taken a dongle
+221 3 has taken a dongle
+221 3 is compiling
+221 5 has taken a dongle
+221 5 is compiling
+261 2 is refactoring
+261 4 is refactoring
+311 2 has taken a dongle
+321 5 is debugging
+321 3 is debugging
+331 1 has taken a dongle
+331 2 has taken a dongle
+331 2 is compiling
+331 4 has taken a dongle
+331 4 has taken a dongle
+331 4 is compiling
+371 5 is refactoring
+371 3 is refactoring
+431 4 is debugging
+431 2 is debugging
+441 3 has taken a dongle
+441 3 has taken a dongle
+441 3 is compiling
+441 1 has taken a dongle
+441 1 is compiling
+481 4 is refactoring
+481 2 is refactoring
+541 3 is debugging
+541 1 is debugging
+551 2 has taken a dongle
+551 2 has taken a dongle
+551 2 is compiling
+551 5 has taken a dongle
+551 5 has taken a dongle
+551 5 is compiling
+551 4 has taken a dongle
+591 1 is refactoring
+591 3 is refactoring
+651 2 is debugging
+651 5 is debugging
+661 4 has taken a dongle
+661 1 has taken a dongle
+661 1 has taken a dongle
+661 1 is compiling
+661 3 has taken a dongle
+661 4 is compiling
+701 2 is refactoring
+701 5 is refactoring
+761 4 is debugging
+761 1 is debugging
+771 5 has taken a dongle
+771 2 has taken a dongle
+771 3 has taken a dongle
+771 3 is compiling
+771 5 has taken a dongle
+771 5 is compiling
+811 4 is refactoring
+811 1 is refactoring
+871 5 is debugging
+871 3 is debugging
+881 1 has taken a dongle
+881 2 has taken a dongle
+881 2 is compiling
+881 4 has taken a dongle
+881 4 has taken a dongle
+881 4 is compiling
+921 3 is refactoring
+921 5 is refactoring
+981 2 is debugging
+981 4 is debugging
+991 3 has taken a dongle
+991 1 has taken a dongle
+991 1 is compiling
+991 3 has taken a dongle
+991 3 is compiling
+1031 2 is refactoring
+1031 4 is refactoring
+1091 3 is debugging
+1091 1 is debugging
+1101 2 has taken a dongle
+1101 4 has taken a dongle
+1101 4 has taken a dongle
+1101 4 is compiling
+1101 2 has taken a dongle
+1101 5 has taken a dongle
+1101 2 is compiling
+1141 1 is refactoring
+1201 2 is debugging
+1201 4 is debugging
+1211 5 has taken a dongle
+1211 5 is compiling
+1311 5 is debugging
+1321 1 has taken a dongle
+1321 1 has taken a dongle
+1321 1 is compiling
+1361 5 is refactoring
+1421 1 is debugging
+1431 5 has taken a dongle
+1431 5 has taken a dongle
+1431 5 is compiling
+1531 5 is debugging
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

@@ -1,0 +1,304 @@
+=== TEST: impossible 200 coders edf [200 50 100 100 100 5 0 edf] ===
+Date    : 2026-12-16 18:44:49
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion 200 50 100 100 100 5 0 edf 
+Timeout     : 20s
+Return code : 0
+--- stdout (first 5000 lines) ---
+1 1 has taken a dongle
+1 1 has taken a dongle
+1 1 is compiling
+1 4 has taken a dongle
+1 4 has taken a dongle
+1 4 is compiling
+1 6 has taken a dongle
+1 6 has taken a dongle
+1 6 is compiling
+1 8 has taken a dongle
+1 8 has taken a dongle
+1 8 is compiling
+1 10 has taken a dongle
+1 10 has taken a dongle
+1 10 is compiling
+1 12 has taken a dongle
+1 12 has taken a dongle
+1 12 is compiling
+1 14 has taken a dongle
+1 14 has taken a dongle
+1 14 is compiling
+2 3 has taken a dongle
+2 17 has taken a dongle
+2 17 has taken a dongle
+2 17 is compiling
+2 19 has taken a dongle
+2 19 has taken a dongle
+2 19 is compiling
+2 22 has taken a dongle
+2 22 has taken a dongle
+2 22 is compiling
+2 24 has taken a dongle
+2 24 has taken a dongle
+2 24 is compiling
+2 26 has taken a dongle
+2 26 has taken a dongle
+2 26 is compiling
+2 29 has taken a dongle
+2 29 has taken a dongle
+2 29 is compiling
+2 31 has taken a dongle
+2 31 has taken a dongle
+2 31 is compiling
+2 33 has taken a dongle
+2 33 has taken a dongle
+2 33 is compiling
+3 67 has taken a dongle
+3 67 has taken a dongle
+3 67 is compiling
+3 70 has taken a dongle
+3 70 has taken a dongle
+3 70 is compiling
+3 35 has taken a dongle
+3 35 has taken a dongle
+3 35 is compiling
+3 72 has taken a dongle
+3 72 has taken a dongle
+3 72 is compiling
+3 74 has taken a dongle
+3 74 has taken a dongle
+3 74 is compiling
+4 76 has taken a dongle
+4 76 has taken a dongle
+4 76 is compiling
+4 78 has taken a dongle
+4 78 has taken a dongle
+4 78 is compiling
+4 80 has taken a dongle
+4 80 has taken a dongle
+4 80 is compiling
+4 82 has taken a dongle
+4 82 has taken a dongle
+4 82 is compiling
+4 86 has taken a dongle
+4 86 has taken a dongle
+4 86 is compiling
+4 88 has taken a dongle
+4 88 has taken a dongle
+4 88 is compiling
+4 90 has taken a dongle
+4 90 has taken a dongle
+4 90 is compiling
+4 92 has taken a dongle
+4 92 has taken a dongle
+4 92 is compiling
+4 94 has taken a dongle
+4 94 has taken a dongle
+4 94 is compiling
+4 96 has taken a dongle
+4 96 has taken a dongle
+4 96 is compiling
+4 101 has taken a dongle
+4 101 has taken a dongle
+4 101 is compiling
+5 103 has taken a dongle
+5 103 has taken a dongle
+5 103 is compiling
+5 105 has taken a dongle
+5 105 has taken a dongle
+5 105 is compiling
+5 107 has taken a dongle
+5 107 has taken a dongle
+5 107 is compiling
+5 109 has taken a dongle
+5 109 has taken a dongle
+5 109 is compiling
+5 111 has taken a dongle
+5 111 has taken a dongle
+5 111 is compiling
+5 119 has taken a dongle
+5 119 has taken a dongle
+5 119 is compiling
+5 122 has taken a dongle
+5 122 has taken a dongle
+5 122 is compiling
+5 126 has taken a dongle
+5 126 has taken a dongle
+5 126 is compiling
+5 128 has taken a dongle
+5 128 has taken a dongle
+5 128 is compiling
+6 137 has taken a dongle
+6 137 has taken a dongle
+6 137 is compiling
+6 139 has taken a dongle
+6 139 has taken a dongle
+6 139 is compiling
+6 143 has taken a dongle
+6 143 has taken a dongle
+6 143 is compiling
+6 145 has taken a dongle
+6 145 has taken a dongle
+6 145 is compiling
+6 148 has taken a dongle
+6 148 has taken a dongle
+6 148 is compiling
+6 154 has taken a dongle
+6 154 has taken a dongle
+6 154 is compiling
+6 157 has taken a dongle
+6 157 has taken a dongle
+6 157 is compiling
+7 37 has taken a dongle
+7 37 has taken a dongle
+7 37 is compiling
+7 39 has taken a dongle
+7 39 has taken a dongle
+7 39 is compiling
+7 28 has taken a dongle
+7 41 has taken a dongle
+7 41 has taken a dongle
+7 41 is compiling
+7 43 has taken a dongle
+7 43 has taken a dongle
+7 43 is compiling
+7 21 has taken a dongle
+7 45 has taken a dongle
+7 45 has taken a dongle
+7 45 is compiling
+7 47 has taken a dongle
+7 47 has taken a dongle
+7 47 is compiling
+7 49 has taken a dongle
+7 49 has taken a dongle
+7 49 is compiling
+7 51 has taken a dongle
+7 51 has taken a dongle
+7 51 is compiling
+7 53 has taken a dongle
+7 53 has taken a dongle
+7 53 is compiling
+7 55 has taken a dongle
+7 55 has taken a dongle
+7 55 is compiling
+7 57 has taken a dongle
+7 57 has taken a dongle
+7 57 is compiling
+7 59 has taken a dongle
+7 59 has taken a dongle
+7 59 is compiling
+7 61 has taken a dongle
+7 61 has taken a dongle
+7 61 is compiling
+7 16 has taken a dongle
+7 63 has taken a dongle
+7 63 has taken a dongle
+7 63 is compiling
+7 65 has taken a dongle
+7 65 has taken a dongle
+7 65 is compiling
+7 69 has taken a dongle
+7 84 has taken a dongle
+7 84 has taken a dongle
+7 84 is compiling
+7 124 has taken a dongle
+7 124 has taken a dongle
+7 124 is compiling
+7 117 has taken a dongle
+7 117 has taken a dongle
+7 117 is compiling
+7 116 has taken a dongle
+7 113 has taken a dongle
+7 113 has taken a dongle
+7 113 is compiling
+7 99 has taken a dongle
+7 99 has taken a dongle
+7 99 is compiling
+7 98 has taken a dongle
+8 115 has taken a dongle
+8 121 has taken a dongle
+8 130 has taken a dongle
+8 130 has taken a dongle
+8 130 is compiling
+8 132 has taken a dongle
+8 132 has taken a dongle
+8 132 is compiling
+8 134 has taken a dongle
+8 134 has taken a dongle
+8 134 is compiling
+8 136 has taken a dongle
+8 141 has taken a dongle
+8 141 has taken a dongle
+8 141 is compiling
+8 147 has taken a dongle
+8 150 has taken a dongle
+8 150 has taken a dongle
+8 150 is compiling
+8 152 has taken a dongle
+8 152 has taken a dongle
+8 152 is compiling
+8 156 has taken a dongle
+8 160 has taken a dongle
+8 160 has taken a dongle
+8 160 is compiling
+8 163 has taken a dongle
+8 163 has taken a dongle
+8 163 is compiling
+8 165 has taken a dongle
+8 165 has taken a dongle
+8 165 is compiling
+9 162 has taken a dongle
+9 159 has taken a dongle
+9 167 has taken a dongle
+9 167 has taken a dongle
+9 167 is compiling
+9 169 has taken a dongle
+9 169 has taken a dongle
+9 169 is compiling
+9 172 has taken a dongle
+9 172 has taken a dongle
+9 172 is compiling
+9 171 has taken a dongle
+9 174 has taken a dongle
+9 174 has taken a dongle
+9 174 is compiling
+9 178 has taken a dongle
+9 178 has taken a dongle
+9 178 is compiling
+9 176 has taken a dongle
+9 176 has taken a dongle
+9 176 is compiling
+9 180 has taken a dongle
+9 180 has taken a dongle
+9 180 is compiling
+10 182 has taken a dongle
+10 182 has taken a dongle
+10 182 is compiling
+10 184 has taken a dongle
+10 184 has taken a dongle
+10 184 is compiling
+10 187 has taken a dongle
+10 187 has taken a dongle
+10 187 is compiling
+10 190 has taken a dongle
+10 190 has taken a dongle
+10 190 is compiling
+10 192 has taken a dongle
+10 192 has taken a dongle
+10 192 is compiling
+10 195 has taken a dongle
+10 195 has taken a dongle
+10 195 is compiling
+11 197 has taken a dongle
+11 197 has taken a dongle
+11 197 is compiling
+11 199 has taken a dongle
+11 199 has taken a dongle
+11 199 is compiling
+11 194 has taken a dongle
+11 189 has taken a dongle
+11 186 has taken a dongle
+50 2 burned out
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

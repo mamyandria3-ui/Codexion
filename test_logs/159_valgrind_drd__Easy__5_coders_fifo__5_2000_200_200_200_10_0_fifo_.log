@@ -1,0 +1,257 @@
+=== TEST: valgrind/drd [Easy] 5 coders fifo [5 2000 200 200 200 10 0 fifo] ===
+Date    : 2026-12-16 18:46:48
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --tool=drd ./codexion 5 2000 200 200 200 10 0 fifo 
+Timeout     : 240s
+Return code : 0
+--- stdout (first 5000 lines) ---
+39 1 has taken a dongle
+52 1 has taken a dongle
+53 1 is compiling
+78 3 has taken a dongle
+79 3 has taken a dongle
+79 3 is compiling
+261 1 is debugging
+263 5 has taken a dongle
+264 5 has taken a dongle
+264 5 is compiling
+265 2 has taken a dongle
+280 2 has taken a dongle
+280 2 is compiling
+282 3 is debugging
+283 4 has taken a dongle
+463 1 is refactoring
+466 5 is debugging
+467 4 has taken a dongle
+468 4 is compiling
+480 2 is debugging
+483 3 is refactoring
+665 1 has taken a dongle
+665 1 has taken a dongle
+665 1 is compiling
+667 5 is refactoring
+669 4 is debugging
+680 2 is refactoring
+684 3 has taken a dongle
+685 3 has taken a dongle
+685 3 is compiling
+865 1 is debugging
+867 5 has taken a dongle
+868 5 has taken a dongle
+868 5 is compiling
+869 4 is refactoring
+881 2 has taken a dongle
+886 3 is debugging
+887 2 has taken a dongle
+887 2 is compiling
+1065 1 is refactoring
+1068 5 is debugging
+1071 4 has taken a dongle
+1071 4 has taken a dongle
+1071 4 is compiling
+1086 3 is refactoring
+1088 2 is debugging
+1266 1 has taken a dongle
+1266 1 has taken a dongle
+1266 1 is compiling
+1269 5 is refactoring
+1272 4 is debugging
+1286 3 has taken a dongle
+1286 3 has taken a dongle
+1287 3 is compiling
+1292 2 is refactoring
+1466 1 is debugging
+1470 5 has taken a dongle
+1471 5 has taken a dongle
+1471 5 is compiling
+1473 4 is refactoring
+1487 3 is debugging
+1493 2 has taken a dongle
+1493 2 has taken a dongle
+1493 2 is compiling
+1667 1 is refactoring
+1672 5 is debugging
+1675 4 has taken a dongle
+1675 4 has taken a dongle
+1675 4 is compiling
+1687 3 is refactoring
+1693 2 is debugging
+1868 1 has taken a dongle
+1868 1 has taken a dongle
+1869 1 is compiling
+1872 5 is refactoring
+1877 4 is debugging
+1888 3 has taken a dongle
+1888 3 has taken a dongle
+1889 3 is compiling
+1894 2 is refactoring
+2069 1 is debugging
+2077 5 has taken a dongle
+2077 5 has taken a dongle
+2077 5 is compiling
+2081 4 is refactoring
+2093 3 is debugging
+2095 2 has taken a dongle
+2095 2 has taken a dongle
+2095 2 is compiling
+2270 1 is refactoring
+2277 5 is debugging
+2286 4 has taken a dongle
+2287 4 has taken a dongle
+2287 4 is compiling
+2297 3 is refactoring
+2298 2 is debugging
+2475 1 has taken a dongle
+2475 1 has taken a dongle
+2475 1 is compiling
+2483 5 is refactoring
+2487 4 is debugging
+2503 2 is refactoring
+2505 3 has taken a dongle
+2505 3 has taken a dongle
+2505 3 is compiling
+2675 1 is debugging
+2689 5 has taken a dongle
+2689 5 has taken a dongle
+2689 5 is compiling
+2691 4 is refactoring
+2711 3 is debugging
+2712 2 has taken a dongle
+2713 2 has taken a dongle
+2713 2 is compiling
+2876 1 is refactoring
+2890 5 is debugging
+2892 4 has taken a dongle
+2893 4 has taken a dongle
+2893 4 is compiling
+2912 3 is refactoring
+2914 2 is debugging
+3079 1 has taken a dongle
+3080 1 has taken a dongle
+3080 1 is compiling
+3090 5 is refactoring
+3099 4 is debugging
+3118 3 has taken a dongle
+3118 3 has taken a dongle
+3118 3 is compiling
+3119 2 is refactoring
+3284 1 is debugging
+3294 5 has taken a dongle
+3294 5 has taken a dongle
+3295 5 is compiling
+3306 4 is refactoring
+3323 2 has taken a dongle
+3324 3 is debugging
+3325 2 has taken a dongle
+3325 2 is compiling
+3484 1 is refactoring
+3495 5 is debugging
+3506 4 has taken a dongle
+3507 4 has taken a dongle
+3507 4 is compiling
+3525 3 is refactoring
+3526 2 is debugging
+3684 1 has taken a dongle
+3685 1 has taken a dongle
+3685 1 is compiling
+3698 5 is refactoring
+3707 4 is debugging
+3725 3 has taken a dongle
+3726 3 has taken a dongle
+3726 3 is compiling
+3728 2 is refactoring
+3885 1 is debugging
+3898 5 has taken a dongle
+3899 5 has taken a dongle
+3899 5 is compiling
+3908 4 is refactoring
+3926 3 is debugging
+3928 2 has taken a dongle
+3929 2 has taken a dongle
+3929 2 is compiling
+4086 1 is refactoring
+4099 5 is debugging
+4108 4 has taken a dongle
+4109 4 has taken a dongle
+4109 4 is compiling
+4128 3 is refactoring
+4130 2 is debugging
+4286 1 has taken a dongle
+4287 1 has taken a dongle
+4287 1 is compiling
+4299 5 is refactoring
+4310 4 is debugging
+4329 3 has taken a dongle
+4329 3 has taken a dongle
+4329 3 is compiling
+4330 2 is refactoring
+4488 1 is debugging
+4500 5 has taken a dongle
+4504 5 has taken a dongle
+4504 5 is compiling
+4510 4 is refactoring
+4529 3 is debugging
+4532 2 has taken a dongle
+4532 2 has taken a dongle
+4532 2 is compiling
+4688 1 is refactoring
+4705 5 is debugging
+4711 4 has taken a dongle
+4711 4 has taken a dongle
+4712 4 is compiling
+4730 3 is refactoring
+4733 2 is debugging
+4889 1 has taken a dongle
+4890 1 has taken a dongle
+4890 1 is compiling
+4905 5 is refactoring
+4913 4 is debugging
+4931 3 has taken a dongle
+4931 3 has taken a dongle
+4931 3 is compiling
+4934 2 is refactoring
+5090 1 is debugging
+5106 5 has taken a dongle
+5106 5 has taken a dongle
+5106 5 is compiling
+5114 4 is refactoring
+5131 3 is debugging
+5135 2 has taken a dongle
+5135 2 has taken a dongle
+5136 2 is compiling
+5292 1 is refactoring
+5308 5 is debugging
+5315 4 has taken a dongle
+5315 4 has taken a dongle
+5315 4 is compiling
+5332 3 is refactoring
+5337 2 is debugging
+5493 1 has taken a dongle
+5493 1 has taken a dongle
+5493 1 is compiling
+5509 5 is refactoring
+5515 4 is debugging
+5532 3 has taken a dongle
+5532 3 has taken a dongle
+5533 3 is compiling
+5537 2 is refactoring
+5695 1 is debugging
+5710 5 has taken a dongle
+5710 5 has taken a dongle
+5710 5 is compiling
+5715 4 is refactoring
+5733 3 is debugging
+5737 2 has taken a dongle
+5738 2 has taken a dongle
+5738 2 is compiling
+5910 5 is debugging
+5916 4 has taken a dongle
+5916 4 has taken a dongle
+5917 4 is compiling
+5938 2 is debugging
+6117 4 is debugging
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

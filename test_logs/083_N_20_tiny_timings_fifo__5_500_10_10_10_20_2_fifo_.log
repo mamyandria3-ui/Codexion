@@ -1,0 +1,507 @@
+=== TEST: N=20 tiny timings fifo [5 500 10 10 10 20 2 fifo] ===
+Date    : 2026-12-16 18:44:18
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion 5 500 10 10 10 20 2 fifo 
+Timeout     : 40s
+Return code : 0
+--- stdout (first 5000 lines) ---
+1 1 has taken a dongle
+1 1 has taken a dongle
+1 1 is compiling
+1 4 has taken a dongle
+1 4 has taken a dongle
+1 4 is compiling
+1 3 has taken a dongle
+11 4 is debugging
+11 1 is debugging
+13 2 has taken a dongle
+13 3 has taken a dongle
+13 3 is compiling
+13 5 has taken a dongle
+13 5 has taken a dongle
+13 5 is compiling
+21 1 is refactoring
+21 4 is refactoring
+23 3 is debugging
+23 5 is debugging
+25 2 has taken a dongle
+25 2 is compiling
+31 4 has taken a dongle
+31 4 has taken a dongle
+31 4 is compiling
+31 1 has taken a dongle
+33 3 is refactoring
+33 5 is refactoring
+35 2 is debugging
+37 1 has taken a dongle
+37 1 is compiling
+41 4 is debugging
+43 3 has taken a dongle
+43 3 has taken a dongle
+43 3 is compiling
+45 2 is refactoring
+47 1 is debugging
+49 5 has taken a dongle
+49 5 has taken a dongle
+49 5 is compiling
+51 4 is refactoring
+53 3 is debugging
+55 2 has taken a dongle
+55 2 has taken a dongle
+55 2 is compiling
+57 1 is refactoring
+59 5 is debugging
+61 4 has taken a dongle
+61 4 has taken a dongle
+61 4 is compiling
+63 3 is refactoring
+65 2 is debugging
+67 1 has taken a dongle
+67 1 has taken a dongle
+67 1 is compiling
+69 5 is refactoring
+71 4 is debugging
+73 3 has taken a dongle
+73 3 has taken a dongle
+73 3 is compiling
+75 2 is refactoring
+77 1 is debugging
+79 5 has taken a dongle
+79 5 has taken a dongle
+79 5 is compiling
+81 4 is refactoring
+83 3 is debugging
+85 2 has taken a dongle
+85 2 has taken a dongle
+85 2 is compiling
+87 1 is refactoring
+89 5 is debugging
+91 4 has taken a dongle
+91 4 has taken a dongle
+91 4 is compiling
+93 3 is refactoring
+95 2 is debugging
+97 1 has taken a dongle
+97 1 has taken a dongle
+97 1 is compiling
+99 5 is refactoring
+101 4 is debugging
+103 3 has taken a dongle
+103 3 has taken a dongle
+103 3 is compiling
+105 2 is refactoring
+107 1 is debugging
+109 5 has taken a dongle
+109 5 has taken a dongle
+109 5 is compiling
+111 4 is refactoring
+113 3 is debugging
+115 2 has taken a dongle
+115 2 has taken a dongle
+115 2 is compiling
+117 1 is refactoring
+119 5 is debugging
+121 4 has taken a dongle
+121 4 has taken a dongle
+121 4 is compiling
+123 3 is refactoring
+125 2 is debugging
+127 1 has taken a dongle
+127 1 has taken a dongle
+127 1 is compiling
+129 5 is refactoring
+131 4 is debugging
+133 3 has taken a dongle
+133 3 has taken a dongle
+133 3 is compiling
+135 2 is refactoring
+137 1 is debugging
+139 5 has taken a dongle
+139 5 has taken a dongle
+139 5 is compiling
+141 4 is refactoring
+143 3 is debugging
+145 2 has taken a dongle
+145 2 has taken a dongle
+145 2 is compiling
+147 1 is refactoring
+149 5 is debugging
+151 4 has taken a dongle
+151 4 has taken a dongle
+151 4 is compiling
+153 3 is refactoring
+155 2 is debugging
+157 1 has taken a dongle
+157 1 has taken a dongle
+157 1 is compiling
+159 5 is refactoring
+161 4 is debugging
+163 3 has taken a dongle
+163 3 has taken a dongle
+163 3 is compiling
+165 2 is refactoring
+167 1 is debugging
+169 5 has taken a dongle
+169 5 has taken a dongle
+169 5 is compiling
+171 4 is refactoring
+173 3 is debugging
+175 2 has taken a dongle
+175 2 has taken a dongle
+175 2 is compiling
+177 1 is refactoring
+179 5 is debugging
+181 4 has taken a dongle
+181 4 has taken a dongle
+181 4 is compiling
+183 3 is refactoring
+185 2 is debugging
+187 1 has taken a dongle
+187 1 has taken a dongle
+187 1 is compiling
+189 5 is refactoring
+191 4 is debugging
+193 3 has taken a dongle
+193 3 has taken a dongle
+193 3 is compiling
+195 2 is refactoring
+197 1 is debugging
+199 5 has taken a dongle
+199 5 has taken a dongle
+199 5 is compiling
+201 4 is refactoring
+203 3 is debugging
+205 2 has taken a dongle
+205 2 has taken a dongle
+205 2 is compiling
+207 1 is refactoring
+209 5 is debugging
+211 4 has taken a dongle
+211 4 has taken a dongle
+211 4 is compiling
+213 3 is refactoring
+215 2 is debugging
+217 1 has taken a dongle
+217 1 has taken a dongle
+217 1 is compiling
+219 5 is refactoring
+221 4 is debugging
+223 3 has taken a dongle
+223 3 has taken a dongle
+223 3 is compiling
+225 2 is refactoring
+227 1 is debugging
+229 5 has taken a dongle
+229 5 has taken a dongle
+229 5 is compiling
+231 4 is refactoring
+233 3 is debugging
+235 2 has taken a dongle
+235 2 has taken a dongle
+235 2 is compiling
+237 1 is refactoring
+239 5 is debugging
+241 4 has taken a dongle
+241 4 has taken a dongle
+241 4 is compiling
+243 3 is refactoring
+245 2 is debugging
+247 1 has taken a dongle
+247 1 has taken a dongle
+247 1 is compiling
+249 5 is refactoring
+251 4 is debugging
+253 3 has taken a dongle
+253 3 has taken a dongle
+253 3 is compiling
+255 2 is refactoring
+257 1 is debugging
+259 5 has taken a dongle
+259 5 has taken a dongle
+259 5 is compiling
+261 4 is refactoring
+263 3 is debugging
+265 2 has taken a dongle
+265 2 has taken a dongle
+265 2 is compiling
+267 1 is refactoring
+269 5 is debugging
+271 4 has taken a dongle
+271 4 has taken a dongle
+271 4 is compiling
+273 3 is refactoring
+275 2 is debugging
+277 1 has taken a dongle
+277 1 has taken a dongle
+277 1 is compiling
+279 5 is refactoring
+281 4 is debugging
+283 3 has taken a dongle
+283 3 has taken a dongle
+283 3 is compiling
+285 2 is refactoring
+287 1 is debugging
+289 5 has taken a dongle
+289 5 has taken a dongle
+289 5 is compiling
+291 4 is refactoring
+293 3 is debugging
+295 2 has taken a dongle
+295 2 has taken a dongle
+295 2 is compiling
+297 1 is refactoring
+299 5 is debugging
+301 4 has taken a dongle
+301 4 has taken a dongle
+301 4 is compiling
+303 3 is refactoring
+305 2 is debugging
+307 1 has taken a dongle
+307 1 has taken a dongle
+307 1 is compiling
+309 5 is refactoring
+311 4 is debugging
+313 3 has taken a dongle
+313 3 has taken a dongle
+313 3 is compiling
+315 2 is refactoring
+317 1 is debugging
+319 5 has taken a dongle
+319 5 has taken a dongle
+319 5 is compiling
+321 4 is refactoring
+323 3 is debugging
+325 2 has taken a dongle
+325 2 has taken a dongle
+325 2 is compiling
+327 1 is refactoring
+329 5 is debugging
+331 4 has taken a dongle
+331 4 has taken a dongle
+331 4 is compiling
+333 3 is refactoring
+335 2 is debugging
+337 1 has taken a dongle
+337 1 has taken a dongle
+337 1 is compiling
+339 5 is refactoring
+341 4 is debugging
+343 3 has taken a dongle
+343 3 has taken a dongle
+343 3 is compiling
+345 2 is refactoring
+347 1 is debugging
+349 5 has taken a dongle
+349 5 has taken a dongle
+349 5 is compiling
+351 4 is refactoring
+353 3 is debugging
+355 2 has taken a dongle
+355 2 has taken a dongle
+355 2 is compiling
+357 1 is refactoring
+359 5 is debugging
+361 4 has taken a dongle
+361 4 has taken a dongle
+361 4 is compiling
+363 3 is refactoring
+365 2 is debugging
+367 1 has taken a dongle
+367 1 has taken a dongle
+367 1 is compiling
+369 5 is refactoring
+371 4 is debugging
+373 3 has taken a dongle
+373 3 has taken a dongle
+373 3 is compiling
+375 2 is refactoring
+377 1 is debugging
+379 5 has taken a dongle
+379 5 has taken a dongle
+379 5 is compiling
+381 4 is refactoring
+383 3 is debugging
+385 2 has taken a dongle
+385 2 has taken a dongle
+385 2 is compiling
+387 1 is refactoring
+389 5 is debugging
+391 4 has taken a dongle
+391 4 has taken a dongle
+391 4 is compiling
+393 3 is refactoring
+395 2 is debugging
+397 1 has taken a dongle
+397 1 has taken a dongle
+397 1 is compiling
+399 5 is refactoring
+401 4 is debugging
+403 3 has taken a dongle
+403 3 has taken a dongle
+403 3 is compiling
+405 2 is refactoring
+407 1 is debugging
+409 5 has taken a dongle
+409 5 has taken a dongle
+409 5 is compiling
+411 4 is refactoring
+413 3 is debugging
+415 2 has taken a dongle
+415 2 has taken a dongle
+415 2 is compiling
+417 1 is refactoring
+419 5 is debugging
+421 4 has taken a dongle
+421 4 has taken a dongle
+421 4 is compiling
+423 3 is refactoring
+425 2 is debugging
+427 1 has taken a dongle
+427 1 has taken a dongle
+427 1 is compiling
+429 5 is refactoring
+431 4 is debugging
+433 3 has taken a dongle
+433 3 has taken a dongle
+433 3 is compiling
+435 2 is refactoring
+437 1 is debugging
+439 5 has taken a dongle
+439 5 has taken a dongle
+439 5 is compiling
+441 4 is refactoring
+443 3 is debugging
+445 2 has taken a dongle
+445 2 has taken a dongle
+445 2 is compiling
+447 1 is refactoring
+449 5 is debugging
+451 4 has taken a dongle
+451 4 has taken a dongle
+451 4 is compiling
+453 3 is refactoring
+455 2 is debugging
+457 1 has taken a dongle
+457 1 has taken a dongle
+457 1 is compiling
+459 5 is refactoring
+461 4 is debugging
+463 3 has taken a dongle
+463 3 has taken a dongle
+463 3 is compiling
+465 2 is refactoring
+467 1 is debugging
+469 5 has taken a dongle
+469 5 has taken a dongle
+469 5 is compiling
+471 4 is refactoring
+473 3 is debugging
+475 2 has taken a dongle
+475 2 has taken a dongle
+475 2 is compiling
+477 1 is refactoring
+479 5 is debugging
+481 4 has taken a dongle
+481 4 has taken a dongle
+481 4 is compiling
+483 3 is refactoring
+485 2 is debugging
+487 1 has taken a dongle
+487 1 has taken a dongle
+487 1 is compiling
+489 5 is refactoring
+491 4 is debugging
+493 3 has taken a dongle
+493 3 has taken a dongle
+493 3 is compiling
+495 2 is refactoring
+497 1 is debugging
+499 5 has taken a dongle
+499 5 has taken a dongle
+499 5 is compiling
+501 4 is refactoring
+503 3 is debugging
+505 2 has taken a dongle
+505 2 has taken a dongle
+505 2 is compiling
+507 1 is refactoring
+509 5 is debugging
+511 4 has taken a dongle
+511 4 has taken a dongle
+511 4 is compiling
+513 3 is refactoring
+515 2 is debugging
+517 1 has taken a dongle
+517 1 has taken a dongle
+517 1 is compiling
+519 5 is refactoring
+521 4 is debugging
+523 3 has taken a dongle
+523 3 has taken a dongle
+523 3 is compiling
+525 2 is refactoring
+527 1 is debugging
+529 5 has taken a dongle
+529 5 has taken a dongle
+529 5 is compiling
+531 4 is refactoring
+533 3 is debugging
+535 2 has taken a dongle
+535 2 has taken a dongle
+535 2 is compiling
+537 1 is refactoring
+539 5 is debugging
+541 4 has taken a dongle
+541 4 has taken a dongle
+541 4 is compiling
+543 3 is refactoring
+545 2 is debugging
+547 1 has taken a dongle
+547 1 has taken a dongle
+547 1 is compiling
+549 5 is refactoring
+551 4 is debugging
+553 3 has taken a dongle
+553 3 has taken a dongle
+553 3 is compiling
+555 2 is refactoring
+557 1 is debugging
+559 5 has taken a dongle
+559 5 has taken a dongle
+559 5 is compiling
+561 4 is refactoring
+563 3 is debugging
+565 2 has taken a dongle
+565 2 has taken a dongle
+565 2 is compiling
+567 1 is refactoring
+569 5 is debugging
+571 4 has taken a dongle
+571 4 has taken a dongle
+571 4 is compiling
+573 3 is refactoring
+575 2 is debugging
+577 1 has taken a dongle
+577 1 has taken a dongle
+577 1 is compiling
+579 5 is refactoring
+581 4 is debugging
+583 3 has taken a dongle
+583 3 has taken a dongle
+583 3 is compiling
+585 2 is refactoring
+587 1 is debugging
+589 5 has taken a dongle
+589 5 has taken a dongle
+589 5 is compiling
+593 3 is debugging
+595 2 has taken a dongle
+595 2 has taken a dongle
+595 2 is compiling
+599 5 is debugging
+605 2 is debugging
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

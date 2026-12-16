@@ -1,0 +1,21 @@
+=== TEST: invalid: wrong order (scheduler first) ===
+Date    : 2026-12-16 18:42:39
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion fifo 20 5000 200 200 200 10 0 
+Timeout     : 5s
+Return code : 1
+--- stdout (first 5000 lines) ---
+--- stderr (first 200 lines) ---
+Error: invalid number_of_coders: fifo
+
+--- MEMCHECK PASS ---
+Command     : valgrind -q --error-exitcode=42 --leak-check=full --show-leak-kinds=all --track-origins=yes ./codexion fifo 20 5000 200 200 200 10 0 
+Timeout     : 30s
+Return code : 1
+--- stdout (first 5000 lines) ---
+--- stderr (first 200 lines) ---
+Error: invalid number_of_coders: fifo
+
+=== VERDICT: OK ===

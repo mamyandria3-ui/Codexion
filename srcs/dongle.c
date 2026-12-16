@@ -82,8 +82,6 @@ int	take_two_dongles(t_shared *s, t_coder *c)
 	int	second;
 	int	tmp;
 
-	if (s->n == 1)
-		return (take_dongle(s, c, 0));
 	first = c->id - 1;
 	second = c->id % s->n;
 	if (first > second)

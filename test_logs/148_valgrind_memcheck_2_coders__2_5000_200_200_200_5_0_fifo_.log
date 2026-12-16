@@ -1,0 +1,60 @@
+=== TEST: valgrind/memcheck 2 coders [2 5000 200 200 200 5 0 fifo] ===
+Date    : 2026-12-16 18:46:02
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --track-origins=yes ./codexion 2 5000 200 200 200 5 0 fifo 
+Timeout     : 30s
+Return code : 0
+--- stdout (first 5000 lines) ---
+315 1 has taken a dongle
+342 1 has taken a dongle
+344 1 is compiling
+553 1 is debugging
+559 2 has taken a dongle
+559 2 has taken a dongle
+559 2 is compiling
+757 1 is refactoring
+760 2 is debugging
+957 1 has taken a dongle
+957 1 has taken a dongle
+957 1 is compiling
+960 2 is refactoring
+1157 1 is debugging
+1160 2 has taken a dongle
+1160 2 has taken a dongle
+1160 2 is compiling
+1357 1 is refactoring
+1360 2 is debugging
+1557 1 has taken a dongle
+1557 1 has taken a dongle
+1557 1 is compiling
+1560 2 is refactoring
+1757 1 is debugging
+1760 2 has taken a dongle
+1760 2 has taken a dongle
+1760 2 is compiling
+1957 1 is refactoring
+1960 2 is debugging
+2157 1 has taken a dongle
+2157 1 has taken a dongle
+2157 1 is compiling
+2160 2 is refactoring
+2357 1 is debugging
+2360 2 has taken a dongle
+2360 2 has taken a dongle
+2360 2 is compiling
+2557 1 is refactoring
+2560 2 is debugging
+2757 1 has taken a dongle
+2757 1 has taken a dongle
+2757 1 is compiling
+2760 2 is refactoring
+2957 1 is debugging
+2964 2 has taken a dongle
+2964 2 has taken a dongle
+2964 2 is compiling
+3164 2 is debugging
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

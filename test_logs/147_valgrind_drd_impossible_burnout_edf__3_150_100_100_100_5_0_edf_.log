@@ -1,0 +1,16 @@
+=== TEST: valgrind/drd impossible burnout edf [3 150 100 100 100 5 0 edf] ===
+Date    : 2026-12-16 18:45:58
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --tool=drd ./codexion 3 150 100 100 100 5 0 edf 
+Timeout     : 120s
+Return code : 0
+--- stdout (first 5000 lines) ---
+40 1 has taken a dongle
+53 1 has taken a dongle
+54 1 is compiling
+143 2 burned out
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

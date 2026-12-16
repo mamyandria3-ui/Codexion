@@ -1,0 +1,13 @@
+=== TEST: number_of_compiles_required = 0 (immediate stop) [5 5000 200 200 200 0 0 fifo] ===
+Date    : 2026-12-16 18:43:43
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion 5 5000 200 200 200 0 0 fifo 
+Timeout     : 15s
+Return code : 1
+--- stdout (first 5000 lines) ---
+--- stderr (first 200 lines) ---
+Error: invalid compiles_required: 0
+
+=== VERDICT: OK ===

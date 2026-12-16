@@ -1,0 +1,23 @@
+=== TEST: valgrind/memcheck impossible burnout fifo [5 500 200 200 200 10 0 fifo] ===
+Date    : 2026-12-16 18:45:50
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --track-origins=yes ./codexion 5 500 200 200 200 10 0 fifo 
+Timeout     : 30s
+Return code : 0
+--- stdout (first 5000 lines) ---
+336 1 has taken a dongle
+363 1 has taken a dongle
+365 1 is compiling
+656 4 has taken a dongle
+656 4 has taken a dongle
+656 4 is compiling
+656 3 has taken a dongle
+940 5 has taken a dongle
+949 4 is debugging
+951 1 is debugging
+954 1 burned out
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

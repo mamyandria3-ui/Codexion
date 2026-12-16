@@ -1,0 +1,132 @@
+=== TEST: valgrind/memcheck cooldown 0 [5 5000 200 200 200 5 0 fifo] ===
+Date    : 2026-12-16 18:46:18
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --track-origins=yes ./codexion 5 5000 200 200 200 5 0 fifo 
+Timeout     : 60s
+Return code : 0
+--- stdout (first 5000 lines) ---
+314 1 has taken a dongle
+341 1 has taken a dongle
+344 1 is compiling
+626 3 has taken a dongle
+626 3 has taken a dongle
+626 3 is compiling
+777 1 is debugging
+921 2 has taken a dongle
+921 2 has taken a dongle
+921 2 is compiling
+926 5 has taken a dongle
+926 5 has taken a dongle
+926 5 is compiling
+927 3 is debugging
+928 4 has taken a dongle
+980 1 is refactoring
+1121 2 is debugging
+1129 3 is refactoring
+1129 4 has taken a dongle
+1129 4 is compiling
+1129 5 is debugging
+1182 1 has taken a dongle
+1182 1 has taken a dongle
+1182 1 is compiling
+1321 2 is refactoring
+1329 4 is debugging
+1329 5 is refactoring
+1329 3 has taken a dongle
+1329 3 has taken a dongle
+1329 3 is compiling
+1382 1 is debugging
+1521 2 has taken a dongle
+1529 4 is refactoring
+1529 5 has taken a dongle
+1529 5 has taken a dongle
+1529 5 is compiling
+1529 3 is debugging
+1530 2 has taken a dongle
+1530 2 is compiling
+1582 1 is refactoring
+1729 4 has taken a dongle
+1729 5 is debugging
+1729 3 is refactoring
+1730 4 has taken a dongle
+1730 4 is compiling
+1730 2 is debugging
+1782 1 has taken a dongle
+1782 1 has taken a dongle
+1782 1 is compiling
+1929 5 is refactoring
+1929 3 has taken a dongle
+1930 4 is debugging
+1930 2 is refactoring
+1930 3 has taken a dongle
+1931 3 is compiling
+1982 1 is debugging
+2129 5 has taken a dongle
+2129 5 has taken a dongle
+2129 5 is compiling
+2130 4 is refactoring
+2130 2 has taken a dongle
+2131 3 is debugging
+2132 2 has taken a dongle
+2132 2 is compiling
+2182 1 is refactoring
+2329 5 is debugging
+2330 4 has taken a dongle
+2330 4 has taken a dongle
+2330 4 is compiling
+2332 3 is refactoring
+2332 2 is debugging
+2382 1 has taken a dongle
+2382 1 has taken a dongle
+2382 1 is compiling
+2529 5 is refactoring
+2530 4 is debugging
+2532 2 is refactoring
+2532 3 has taken a dongle
+2532 3 has taken a dongle
+2532 3 is compiling
+2582 1 is debugging
+2729 5 has taken a dongle
+2729 5 has taken a dongle
+2729 5 is compiling
+2730 4 is refactoring
+2732 3 is debugging
+2732 2 has taken a dongle
+2732 2 has taken a dongle
+2732 2 is compiling
+2782 1 is refactoring
+2929 5 is debugging
+2930 4 has taken a dongle
+2930 4 has taken a dongle
+2930 4 is compiling
+2932 2 is debugging
+2932 3 is refactoring
+2982 1 has taken a dongle
+2982 1 has taken a dongle
+2982 1 is compiling
+3129 5 is refactoring
+3130 4 is debugging
+3132 3 has taken a dongle
+3132 3 has taken a dongle
+3132 3 is compiling
+3132 2 is refactoring
+3182 1 is debugging
+3329 5 has taken a dongle
+3329 5 has taken a dongle
+3329 5 is compiling
+3330 4 is refactoring
+3332 2 has taken a dongle
+3333 3 is debugging
+3333 2 has taken a dongle
+3333 2 is compiling
+3529 5 is debugging
+3530 4 has taken a dongle
+3530 4 has taken a dongle
+3530 4 is compiling
+3533 2 is debugging
+3730 4 is debugging
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

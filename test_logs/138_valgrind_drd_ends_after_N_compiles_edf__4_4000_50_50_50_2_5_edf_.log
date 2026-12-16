@@ -1,0 +1,48 @@
+=== TEST: valgrind/drd ends after N compiles edf [4 4000 50 50 50 2 5 edf] ===
+Date    : 2026-12-16 18:45:42
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --tool=drd ./codexion 4 4000 50 50 50 2 5 edf 
+Timeout     : 240s
+Return code : 0
+--- stdout (first 5000 lines) ---
+40 1 has taken a dongle
+52 1 has taken a dongle
+54 1 is compiling
+79 3 has taken a dongle
+80 3 has taken a dongle
+80 3 is compiling
+112 1 is debugging
+115 4 has taken a dongle
+116 2 has taken a dongle
+131 3 is debugging
+136 2 has taken a dongle
+136 2 is compiling
+139 4 has taken a dongle
+140 4 is compiling
+164 1 is refactoring
+182 3 is refactoring
+187 2 is debugging
+191 4 is debugging
+215 1 has taken a dongle
+215 1 has taken a dongle
+215 1 is compiling
+232 3 has taken a dongle
+233 3 has taken a dongle
+233 3 is compiling
+237 2 is refactoring
+242 4 is refactoring
+265 1 is debugging
+283 3 is debugging
+288 2 has taken a dongle
+288 2 has taken a dongle
+288 2 is compiling
+292 4 has taken a dongle
+293 4 has taken a dongle
+293 4 is compiling
+338 2 is debugging
+344 4 is debugging
+--- stderr (first 200 lines) ---
+
+=== VERDICT: OK ===

@@ -1,0 +1,91 @@
+=== TEST: valgrind/helgrind impossible burnout fifo [5 500 200 200 200 10 0 fifo] ===
+Date    : 2026-12-16 18:45:52
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : valgrind -q --error-exitcode=42 --tool=helgrind ./codexion 5 500 200 200 200 10 0 fifo 
+Timeout     : 120s
+Return code : 42
+--- stdout (first 5000 lines) ---
+24 1 has taken a dongle
+36 1 has taken a dongle
+37 1 is compiling
+48 3 has taken a dongle
+49 3 has taken a dongle
+49 3 is compiling
+244 1 is debugging
+248 2 has taken a dongle
+249 5 has taken a dongle
+249 5 has taken a dongle
+249 5 is compiling
+251 3 is debugging
+253 4 has taken a dongle
+255 2 has taken a dongle
+255 2 is compiling
+446 1 is refactoring
+451 5 is debugging
+452 3 is refactoring
+453 4 has taken a dongle
+453 4 is compiling
+455 2 is debugging
+537 1 burned out
+--- stderr (first 200 lines) ---
+==19043== ---Thread-Announcement------------------------------------------
+==19043== 
+==19043== Thread #3 was created
+==19043==    at 0x498EA63: clone (clone.S:76)
+==19043==    by 0x498F95E: __clone_internal (clone-internal.c:83)
+==19043==    by 0x48FD6D8: create_thread (pthread_create.c:295)
+==19043==    by 0x48FE1FF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==19043==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19043==    by 0x10A381: start_simulation (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x109434: main (in /home/christophe26/42/codexion/codexion)
+==19043== 
+==19043== ----------------------------------------------------------------
+==19043== 
+==19043== Thread #3: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==19043==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19043==    by 0x48FD02E: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==19043==    by 0x48FD02E: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==19043==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19043==    by 0x109D2B: wait_dongle (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x109EA6: take_dongle (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x109F68: take_two_dongles (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x10AF18: do_compile (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x10B01B: coder_routine (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19043==    by 0x48FDAC2: start_thread (pthread_create.c:442)
+==19043==    by 0x498EA73: clone (clone.S:100)
+==19043== 
+==19043== ---Thread-Announcement------------------------------------------
+==19043== 
+==19043== Thread #6 was created
+==19043==    at 0x498EA63: clone (clone.S:76)
+==19043==    by 0x498F95E: __clone_internal (clone-internal.c:83)
+==19043==    by 0x48FD6D8: create_thread (pthread_create.c:295)
+==19043==    by 0x48FE1FF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==19043==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19043==    by 0x10A381: start_simulation (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x109434: main (in /home/christophe26/42/codexion/codexion)
+==19043== 
+==19043== ----------------------------------------------------------------
+==19043== 
+==19043== Thread #6: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==19043==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19043==    by 0x48FD02E: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==19043==    by 0x48FD02E: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==19043==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19043==    by 0x109D2B: wait_dongle (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x109EA6: take_dongle (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x109F68: take_two_dongles (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x10AF18: do_compile (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x10B01B: coder_routine (in /home/christophe26/42/codexion/codexion)
+==19043==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==19043==    by 0x48FDAC2: start_thread (pthread_create.c:442)
+==19043==    by 0x498EA73: clone (clone.S:100)
+==19043== 
+
+=== VERDICT: FAIL ===
+==19043== ---Thread-Announcement------------------------------------------
+==19043== 
+==19043== Thread #3 was created

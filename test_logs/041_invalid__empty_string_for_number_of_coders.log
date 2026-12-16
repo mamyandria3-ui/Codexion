@@ -1,0 +1,21 @@
+=== TEST: invalid: empty string for number_of_coders ===
+Date    : 2026-12-16 18:43:24
+Dir     : /home/christophe26/42/codexion
+
+--- RUN ---
+Command     : ./codexion '' 800 200 100 100 3 50 fifo 
+Timeout     : 5s
+Return code : 1
+--- stdout (first 5000 lines) ---
+--- stderr (first 200 lines) ---
+Error: invalid number_of_coders: 
+
+--- MEMCHECK PASS ---
+Command     : valgrind -q --error-exitcode=42 --leak-check=full --show-leak-kinds=all --track-origins=yes ./codexion '' 800 200 100 100 3 50 fifo 
+Timeout     : 30s
+Return code : 1
+--- stdout (first 5000 lines) ---
+--- stderr (first 200 lines) ---
+Error: invalid number_of_coders: 
+
+=== VERDICT: OK ===
