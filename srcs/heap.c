@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:11:11 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/10 16:36:11 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/17 10:07:07 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/17 10:07:17 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

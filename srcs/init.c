@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 15:36:55 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/09 16:28:59 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/17 10:08:11 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/17 10:08:15 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ static void	init_coders(t_shared *s)
 		s->coders[i].shared = s;
 		s->coders[i].compiles_done = 0;
 		s->coders[i].last_compile_start = s->start_ms;
-		s->coders[i].state = 0;
 		i++;
 	}
 }
@@ -57,10 +56,16 @@ int	init_shared(t_shared *s)
 	s->start_ms = get_time_ms();
 	s->coders = malloc(s->n * sizeof(t_coder));
 	if (!s->coders)
+	{
+		fprintf(stderr, "Failed allocation memory\n");
 		return (-1);
+	}
 	s->dongles = malloc(s->n * sizeof(t_dongle));
 	if (!s->dongles)
+	{
+		fprintf(stderr, "Failed allocation memory\n");
 		return (-1);
+	}
 	if (pthread_mutex_init(&s->state_mutex, NULL) != 0)
 		return (-1);
 	if (pthread_mutex_init(&s->log_mutex, NULL) != 0)

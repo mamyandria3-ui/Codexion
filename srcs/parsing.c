@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 20:42:54 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/08 20:43:56 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/17 10:09:02 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/17 10:09:09 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

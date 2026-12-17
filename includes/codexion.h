@@ -6,7 +6,7 @@
 /*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 10:02:23 by rivandri          #+#    #+#             */
-/*   Updated: 2026/12/13 17:54:00 by rivandri         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:05:06 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,6 @@
 
 # define CODEXION_FIFO 0
 # define CODEXION_EDF 1
-# define STATE_WAIT 0
-# define STATE_COMPILE 1
-# define STATE_DEBUG 2
-# define STATE_REFACTOR 3
-# define STATE_STOP 4
 
 typedef struct s_coder	t_coder;
 typedef struct s_shared	t_shared;
@@ -52,7 +47,6 @@ struct s_coder
 	t_shared	*shared;
 	int			compiles_done;
 	long		last_compile_start;
-	int			state;
 };
 
 typedef struct s_dongle

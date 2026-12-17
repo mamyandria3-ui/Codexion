@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   monitor.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 19:39:45 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/14 20:53:47 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/17 10:08:50 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/17 10:08:55 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

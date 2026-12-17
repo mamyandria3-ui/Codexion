@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   coder.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 15:54:50 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/14 16:26:00 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/17 10:05:46 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/17 10:05:55 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

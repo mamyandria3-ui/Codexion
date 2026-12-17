@@ -92,27 +92,42 @@ Where `timestamp_in_ms` is the elapsed time since simulation start, `X` is the c
 - `is refactoring`
 - `burned out`
 
+```bash
+./codexion 2 50 200 200 200 1 50 fifo
+
+0 1 has taken a dongle
+0 1 has taken a dongle
+0 1 is compiling
+50 1 burned out
+```
+
+To check with Valgrind :
+
+```bash
+valgrind --leak-check=full --show-leak-kinds=all ./codexion 5 10000 200 200 200 1 50 fifo
+```
+
+### Norm
+
+All code adheres to the 42 standard. To verify, run the `norminette` command from the root of the repository.
+
 ## Resources
 
 ### Documentation and references
 
 - **POSIX Threads** — [pthreads(7) man page](https://man7.org/linux/man-pages/man7/pthreads.7.html), [pthread_mutex_lock(3)](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html), [pthread_cond_timedwait(3)](https://man7.org/linux/man-pages/man3/pthread_cond_timedwait.3p.html)
-- **The Dining Philosophers problem** — Dijkstra's original paper and its modern interpretation (resource hierarchy, breaking circular wait).
-- **Coffman conditions** — E. G. Coffman, M. Elphick, A. Shoshani (1971), *"System Deadlocks"*, ACM Computing Surveys.
-- **Binary heaps** — CLRS *Introduction to Algorithms*, chapter 6 (Heapsort and Priority Queues).
-- **Earliest Deadline First** — C. L. Liu, J. W. Layland (1973), *"Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment"*.
 - **Valgrind / Helgrind / DRD** — [Valgrind manual](https://valgrind.org/docs/manual/manual.html)
+- **Multithreading in C** [Geeks for geeks](https://www.geeksforgeeks.org/c/multithreading-in-c/)
+
 
 ### AI usage
 
-AI was used as a **learning and review tool**, not as a code generator. Specifically:
+AI was used as a **learning and review tool**. Specifically:
 
 - **Understanding concepts**: explaining POSIX threading primitives, the four Coffman conditions, binary heap operations (sift-up / sift-down), and the semantics of `pthread_cond_timedwait` (absolute time vs relative time, spurious wakeups, the mandatory `while` loop).
 - **Design review**: discussing architectural choices (one mutex per dongle vs. a global mutex, one heap per dongle vs. a global heap, order of lock acquisition, `signal` vs `broadcast` on each wakeup path).
 - **Debugging assistance**: analysing failure logs from the test suite (`enadeaud/Testeur-Codexion`) and identifying whether each failure was a genuine bug, a timing flake, or an external tool false positive (e.g., Helgrind's known false positive on `pthread_cond_timedwait`).
-- **Test review**: validating that the tests cover the required cases (N=1 edge case, cooldown behaviour, FIFO/EDF divergence, precise burnout timing).
-
-Every line of code in `srcs/` and `includes/` was written by the author and is fully understood, explainable, and defensible.
+- **Drafting the README.md**
 
 ## Blocking cases handled
 
@@ -284,17 +299,3 @@ Accepted at parse time. `all_compiles_done` returns 1 immediately because every 
 | `main.c` | Entry point only |
 
 Every `.c` file contains **at most 5 functions** (public + static). No global variables are used anywhere in the project.
-
-## Test suite
-
-The project has been validated against **`enadeaud/Testeur-Codexion`**, a public test suite widely used in the 42 community. Results:
-
-- **Functional tests** (FIFO, EDF, N=1 to N=200, burnout scenarios, cooldown scenarios): all OK.
-- **Valgrind memcheck**: 0 leaks, 0 errors.
-- **Valgrind DRD**: 0 data races.
-- **Valgrind Helgrind**: reports `pthread_cond_{signal,broadcast}: dubious` inside `pthread_cond_timedwait`. This is a **known false positive** documented in the Valgrind FAQ: Helgrind's Eraser algorithm does not understand glibc's internal futex handling during timeout management. DRD, which uses a happens-before algorithm without false positives, confirms there is no data race in the code.
-- **Timing flakes** (e.g., `n=200 edf` or `cooldown 400 fifo` under heavy CPU load): when a test fails once and passes on re-run, the cause is OS scheduling and load, not a logic bug.
-
-## Author
-
-- **rivandri** — 42 Antananarivo

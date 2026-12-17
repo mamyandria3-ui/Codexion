@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   log.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 18:19:33 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/14 18:23:12 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/17 10:08:22 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/17 10:08:29 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

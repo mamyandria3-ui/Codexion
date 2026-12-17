@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 16:31:53 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/09 16:41:51 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/17 10:05:26 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/17 10:05:33 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

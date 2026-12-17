@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 09:59:31 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/09 10:17:03 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/17 10:10:03 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/17 10:10:52 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "codexion.h"
 
 static int	ft_is_digit(char c)

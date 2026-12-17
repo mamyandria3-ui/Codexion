@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   scheduler.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: christophe26 <rivandri@student.42antanana  +#+  +:+       +#+        */
+/*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 18:51:51 by christophe26      #+#    #+#             */
-/*   Updated: 2026/12/09 19:06:37 by christophe26     ###   ########.fr       */
+/*   Created: 2026/12/17 10:09:17 by rivandri          #+#    #+#             */
+/*   Updated: 2026/12/17 10:09:29 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
