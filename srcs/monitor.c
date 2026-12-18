@@ -25,7 +25,7 @@ static int	check_burnouts(t_shared *s)
 	while (i < s->n)
 	{
 		if (s->coders[i].compiles_done < s->compiles_required
-			&& now >= s->coders[i].last_compile_start + s->time_to_burnout)
+			&& now > s->coders[i].last_compile_start + s->time_to_burnout)
 		{
 			burned_id = s->coders[i].id;
 			break ;

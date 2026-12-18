@@ -60,10 +60,15 @@ static int	do_compile(t_shared *s, t_coder *c)
 	log_compiling(s, c->id);
 	sleep_ms(s, s->time_to_compile);
 	release_two_dongles(s, c);
-	log_debugging(s, c->id);
 	pthread_mutex_lock(&s->state_mutex);
 	c->compiles_done++;
+	if (s->stop || c->compiles_done >= s->compiles_required)
+	{
+		pthread_mutex_unlock(&s->state_mutex);
+		return (0);
+	}
 	pthread_mutex_unlock(&s->state_mutex);
+	log_debugging(s, c->id);
 	return (0);
 }
 
