@@ -6,7 +6,7 @@
 /*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:05:46 by rivandri          #+#    #+#             */
-/*   Updated: 2026/12/17 10:05:55 by rivandri         ###   ########.fr       */
+/*   Updated: 2026/12/19 22:51:15 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,9 @@ static void	release_two_dongles(t_shared*s, t_coder *c)
 
 static int	do_compile(t_shared *s, t_coder *c)
 {
+	int	should_stop;
+
+	should_stop = 0;
 	if (take_two_dongles(s, c) != 0)
 		return (-1);
 	pthread_mutex_lock(&s->state_mutex);
@@ -62,12 +65,13 @@ static int	do_compile(t_shared *s, t_coder *c)
 	release_two_dongles(s, c);
 	pthread_mutex_lock(&s->state_mutex);
 	c->compiles_done++;
-	if (s->stop || c->compiles_done >= s->compiles_required)
-	{
-		pthread_mutex_unlock(&s->state_mutex);
-		return (0);
-	}
+	if (s->stop)
+		should_stop = 1;
+	else
+		should_stop = c->compiles_done >= s->compiles_required;
 	pthread_mutex_unlock(&s->state_mutex);
+	if (should_stop)
+		return (0);
 	log_debugging(s, c->id);
 	return (0);
 }

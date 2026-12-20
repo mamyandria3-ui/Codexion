@@ -6,7 +6,7 @@
 /*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:08:11 by rivandri          #+#    #+#             */
-/*   Updated: 2026/12/17 10:08:15 by rivandri         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:09:24 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,12 @@ int	start_simulation(t_shared *s)
 
 	i = 0;
 	s->start_ms = get_time_ms();
+	while (i < s->n)
+	{
+		s->coders[i].last_compile_start = s->start_ms;
+		i++;
+	}
+	i = 0;
 	while (i < s->n)
 	{
 		if (pthread_create(&s->coders[i].thread, NULL,

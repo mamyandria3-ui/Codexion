@@ -6,7 +6,7 @@
 /*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:09:02 by rivandri          #+#    #+#             */
-/*   Updated: 2026/12/17 10:09:09 by rivandri         ###   ########.fr       */
+/*   Updated: 2026/12/19 22:32:50 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,17 +46,17 @@ static int	fill_shared(char **av, t_shared *s)
 
 static int	validate_args(t_shared *s, char **av)
 {
-	if (s->n <= 0)
+	if (s->n <= 0 || s->n > 300)
 		return (parse_err("number_of_coders", av[1]));
-	if (s->time_to_burnout <= 0)
+	if (s->time_to_burnout < 0)
 		return (parse_err("time_to_burnout", av[2]));
-	if (s->time_to_compile <= 0)
+	if (s->time_to_compile < 0)
 		return (parse_err("time_to_compile", av[3]));
-	if (s->time_to_debug <= 0)
+	if (s->time_to_debug < 0)
 		return (parse_err("time_to_debug", av[4]));
-	if (s->time_to_refactor <= 0)
+	if (s->time_to_refactor < 0)
 		return (parse_err("time_to_refactor", av[5]));
-	if (s->compiles_required <= 0)
+	if (s->compiles_required < 0)
 		return (parse_err("compiles_required", av[6]));
 	if (s->dongle_cooldown < 0)
 		return (parse_err("dongle_cooldown", av[7]));

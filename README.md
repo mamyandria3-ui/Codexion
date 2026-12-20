@@ -55,13 +55,20 @@ All eight arguments are mandatory:
 | Argument | Description |
 |---|---|
 | `number_of_coders` | Number of coders (also the number of dongles). Must be > 0. |
-| `time_to_burnout` | Max time (ms) between two compilation starts before burnout. Must be > 0. |
-| `time_to_compile` | Duration (ms) of a compilation. Must be > 0. |
-| `time_to_debug` | Duration (ms) of the debug phase. Must be > 0. |
-| `time_to_refactor` | Duration (ms) of the refactor phase. Must be > 0. |
+| `time_to_burnout` | Max time (ms) between two compilation starts before burnout. Must be >= 0. |
+| `time_to_compile` | Duration (ms) of a compilation. Must be >= 0. |
+| `time_to_debug` | Duration (ms) of the debug phase. Must be >= 0. |
+| `time_to_refactor` | Duration (ms) of the refactor phase. Must be >= 0. |
 | `number_of_compiles_required` | Simulation stops when all coders reach this count. |
 | `dongle_cooldown` | Time (ms) a dongle stays unavailable after release. Must be >= 0. |
 | `scheduler` | `fifo` (First In First Out) or `edf` (Earliest Deadline First). |
+
+### Limitations
+
+`number_of_coders` is capped at **300** in `validate_args()` to fail fast before hitting `ENOMEM` because each dongle owns a priority queue of capacity `n` or `EAGAIN` (one `pthread_t` per coder plus the monitor, `n + 1` threads total).
+
+Values above 300 are rejected with `Error: invalid number_of_coders: <value>`. 300 keeps total heap memory
+under ~1.5 MB and thread count well below typical `ulimit -u` (1024+).
 
 ### Examples
 
@@ -245,57 +252,3 @@ The `while` loop is mandatory for two reasons:
 | Two `printf` calls interleaving | `log_mutex` wraps the whole line |
 | Two coders both taking the same dongle | `can_take_dongle` + `heap_pop` under `dongle.mutex` |
 | A coder logging after `burned out` | `log_*` checks `is_stop` under `log_mutex` |
-
-## Technical choices
-
-### One heap per dongle (not one global heap)
-
-The scheduler requirement is local: *"when multiple coders request the same dongle"*. Two coders requesting different dongles must not compete. A per-dongle heap keeps each priority queue independent and lets the fairness policy (FIFO or EDF) operate on a per-resource basis, without global contention.
-
-### Heap implementation
-
-A binary min-heap in a contiguous array, capacity fixed at `number_of_coders` (no `realloc`, which is not in the allowed function list). Three operations plus two internal primitives:
-
-- `heap_push` — append, then `sift_up`
-- `heap_pop` — save root, move last element to root, `sift_down`
-- `heap_peek` — read root in O(1)
-- `sift_up` / `sift_down` — internal, `static`
-
-The comparator is delegated to `req_priority` (in `scheduler.c`), which dispatches to `fifo_cmp` or `edf_cmp` based on `s->scheduler`.
-
-### Order of lock acquisition
-
-Within a coder, the only locks held simultaneously are the ones acquired by the caller before calling the next function. The critical rule is:
-
-- **Never hold two `dongle.mutex` at the same time.** `take_dongle` acquires `d->mutex`, pushes, waits, pops, unlocks. Then `take_two_dongles` acquires the second dongle's mutex.
-- **Never acquire `state_mutex` while holding a `dongle.mutex` in a way that could conflict with the monitor.** In practice, `is_stop` acquires `state_mutex` while `d->mutex` is held; the monitor acquires `state_mutex` first, then releases it before touching any dongle mutex (via `broadcast_all`). So the lock order is always `dongle.mutex → state_mutex`, never the reverse.
-- **Never log while holding a `dongle.mutex`.** `log_take` and `log_debugging` are called after `unlock`, to avoid holding a dongle mutex across a `log_mutex` acquisition.
-
-### `timedwait` absolute time
-
-`pthread_cond_timedwait` takes an **absolute** `struct timespec`, not a relative duration. `ms_to_timespec(target)` converts a `long` (ms since epoch, as returned by `gettimeofday`) into the `{tv_sec, tv_nsec}` pair expected by the function. Using a relative time would cause every `timedwait` to return immediately because the timestamp would be in the past.
-
-### `number_of_compiles_required = 0`
-
-Accepted at parse time. `all_compiles_done` returns 1 immediately because every coder already has `compiles_done (0) >= compiles_required (0)`. The simulation ends after the first coder finishes its initial compile cycle (the monitor may stop the simulation as soon as it observes the condition — the exact point is timing-dependent).
-
-### Files organization
-
-| File | Responsibility |
-|---|---|
-| `parsing.c` | Argument parsing, validation, usage |
-| `utils.c` | `ft_atoi_strict`, `parse_scheduler`, `ft_is_digit` |
-| `state.c` | `is_stop`, `set_stop` |
-| `time_utils.c` | `get_time_ms`, `ms_to_timespec`, `sleep_ms`, `elapsed_ms` |
-| `log.c` | Thread-safe logging |
-| `heap.c` | Heap operations (push/pop + sift) |
-| `heap_utils.c` | Heap init/free/peek/empty |
-| `scheduler.c` | FIFO / EDF comparator, `compute_wait` |
-| `dongle.c` | Dongle take/release, `take_two_dongles`, `wait_dongle` |
-| `coder.c` | `coder_routine`, `do_compile`, `release_two_dongles`, `coder_should_stop` |
-| `monitor.c` | Monitor thread, burnout detection, shutdown broadcast |
-| `init.c` | Allocation, initialization, thread creation, join |
-| `cleanup.c` | Resource destruction, memory release |
-| `main.c` | Entry point only |
-
-Every `.c` file contains **at most 5 functions** (public + static). No global variables are used anywhere in the project.

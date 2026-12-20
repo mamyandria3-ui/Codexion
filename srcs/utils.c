@@ -6,7 +6,7 @@
 /*   By: rivandri <rivandri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:10:03 by rivandri          #+#    #+#             */
-/*   Updated: 2026/12/17 10:10:52 by rivandri         ###   ########.fr       */
+/*   Updated: 2026/12/19 23:12:34 by rivandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,13 +27,13 @@ int	ft_atoi_strict(const char *str, int *out)
 
 	i = 0;
 	res = 0;
-	if (!out)
-		return (-1);
-	if (!str)
+	if (!out || !str)
 		return (-1);
 	if (str[i] == '\0')
 		return (-1);
-	if (str[i] == '-' || str[i] == '+')
+	if (str[i] == '+')
+		i++;
+	if (str[i] == '\0')
 		return (-1);
 	while (str[i] != '\0')
 	{
