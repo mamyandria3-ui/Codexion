@@ -16,7 +16,7 @@ void	cleanup_shared(t_shared *s)
 {
 	int	i;
 
-	if (s-> dongles)
+	if (s->dongles)
 	{
 		i = 0;
 		while (i < s->n)

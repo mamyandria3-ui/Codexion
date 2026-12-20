@@ -16,6 +16,7 @@ int	main(int argc, char **argv)
 {
 	t_shared	s;
 
+	memset(&s, 0, sizeof(s));
 	if (parse_args(argc, argv, &s) != 0)
 		return (1);
 	if (init_shared(&s) != 0)
